@@ -33,501 +33,360 @@ PURPLE = ("#8B5CF6", "#F4EFFF")
 RED = ("#E5484D", "#FFF0F0")
 YELLOW = ("#EAB308", "#FFFBE6")
 
-# Equation strings are converted to LaTeX MathText before they are displayed.
+# All mathematical expressions are stored as LaTeX and rendered as equation images.
+# Notation follows the uploaded Unit 4 handwritten notes: D, phi(D), A.E.,
+# y_c (C.F.), y_p (P.I.), f(x), and W.
+
+def section(heading, palette, lines=(), formula=None):
+    return (heading, palette, list(lines), formula)
+
+def card(title, sections, remember, stable_id):
+    return {"title": title, "sections": sections, "remember": remember,
+            "_stable_id": stable_id}
+
 TOPICS = [
     {
-        "name": "Fundamentals", "accent": "#3B82F6",
+        "name": "Definition and Standard Form", "accent": "#3B82F6",
         "cards": [
-            {
-                "title": "Linear Differential Equation",
-                "sections": [
-                    ("Definition", BLUE, [
-                        "A differential equation linear in the dependent variable and its derivatives.",
-                        "The dependent variable and derivatives occur only to the first power.",
-                        "Products of y and its derivatives are not allowed."
-                    ], None),
-                    ("Standard form", GREEN, [
-                        "The coefficients may be constants or functions of x."
-                    ], "a0(x)y^(n) + a1(x)y^(n-1) + ... + an(x)y = X(x)")
-                ],
-                "remember": [
-                    "The highest derivative determines the order.",
-                    "The equation must be linear in y and its derivatives."
-                ]
-            },
-            {
-                "title": "Order and Degree",
-                "sections": [
-                    ("Order", BLUE, [
-                        "Order is the highest derivative present.",
-                        "The highest derivative in this example is the third derivative."
-                    ], r"y^{(3)} + 2y^{(2)} + y = 0\quad\Rightarrow\quad \text{Order}=3"),
-                    ("Degree", GREEN, [
-                        "Degree is the power of the highest derivative after making the equation polynomial in derivatives.",
-                        "The highest derivative is squared, so the degree is 2."
-                    ], r"(y^{(2)})^2 + y^{(1)} + y = 0\quad\Rightarrow\quad \text{Degree}=2")
-                ],
-                "remember": [
-                    "Order depends on the highest derivative.",
-                    "Degree may be undefined if the equation cannot be made polynomial in derivatives."
-                ]
-            },
-            {
-                "title": "Nth Order Linear DE",
-                "sections": [
-                    ("General form", BLUE, [
-                        "An nth order equation contains derivatives up to y^(n).",
-                        "Its coefficients may depend on x."
-                    ], "a0(x)y^(n) + ... + an(x)y = X(x)"),
-                    ("Homogeneous equation", GREEN, [
-                        "The right-hand side is identically zero."
-                    ], "a0*y^(n) + ... + an*y = 0"),
-                    ("Non-homogeneous equation", ORANGE, [
-                        "The right-hand side is a non-zero function."
-                    ], "a0*y^(n) + ... + an*y = X(x)")
-                ],
-                "remember": [
-                    "Homogeneous means X(x) = 0.",
-                    "Non-homogeneous means X(x) is not identically zero."
-                ]
-            },
-            {
-                "title": "General Solution",
-                "sections": [
-                    ("Complete solution", BLUE, [
-                        "The general solution of an nth order equation normally contains n arbitrary constants."
-                    ], "y = CF + PI"),
-                    ("Complementary function", GREEN, [
-                        "CF is the general solution of the associated homogeneous equation."
-                    ], "f(D)y = 0"),
-                    ("Particular integral", ORANGE, [
-                        "PI is one particular solution of the non-homogeneous equation."
-                    ], "f(D)y = X(x)")
-                ],
-                "remember": [
-                    "The complete solution combines the complementary function and particular integral.",
-                    "An nth order equation normally has n arbitrary constants."
-                ]
-            }
+            card("Linear Differential Equation of nth Order", [
+                section("Definition", BLUE, [
+                    "A differential equation is linear when y and all its derivatives occur only to the first power.",
+                    "The coefficients may be constants or functions of x.",
+                    "Products such as y y' or powers such as (y')^2 are not allowed."
+                ], r"a_0(x)\frac{d^n y}{dx^n}+a_1(x)\frac{d^{n-1}y}{dx^{n-1}}+\cdots+a_n(x)y=f(x)"),
+                section("Constant coefficients", GREEN, [
+                    "For constant coefficients, a_0, a_1, ..., a_n do not depend on x."
+                ], r"a_0\frac{d^n y}{dx^n}+a_1\frac{d^{n-1}y}{dx^{n-1}}+\cdots+a_n y=f(x)")
+            ], ["The highest derivative determines the order.",
+                "The dependent variable and its derivatives must appear linearly."], "0-0"),
+            card("Order and Degree", [
+                section("Order", BLUE, [
+                    "Order is the order of the highest derivative present in the equation."
+                ], r"\frac{d^3y}{dx^3}+2\frac{d^2y}{dx^2}+y=0\quad\Rightarrow\quad\mathrm{Order}=3"),
+                section("Degree", GREEN, [
+                    "Degree is the power of the highest-order derivative after the equation is polynomial in derivatives."
+                ], r"\left(\frac{d^2y}{dx^2}\right)^2+\frac{dy}{dx}+y=0\quad\Rightarrow\quad\mathrm{Degree}=2")
+            ], ["Order means highest derivative order.",
+                "Degree means the power of that highest-order derivative."], "0-1"),
+            card("Differential Operator D", [
+                section("Operator notation", BLUE, [
+                    "As in the notes, D represents differentiation with respect to x."
+                ], r"D=\frac{d}{dx},\qquad D^2=\frac{d^2}{dx^2},\qquad D^n=\frac{d^n}{dx^n}"),
+                section("Polynomial in D", GREEN, [
+                    "Using D, a constant-coefficient linear DE can be written compactly."
+                ], r"(a_0D^n+a_1D^{n-1}+\cdots+a_{n-1}D+a_n)y=f(x)"),
+                section("Operator function", ORANGE, [
+                    "The polynomial in D is denoted by phi(D)."
+                ], r"\phi(D)y=f(x)")
+            ], ["D is an operator, not an unknown number.",
+                "The notes use phi(D) for the differential operator."], "1-0"),
+            card("Auxiliary Equation (A.E.)", [
+                section("How to form A.E.", BLUE, [
+                    "For the complementary function, first put the right-hand side equal to zero.",
+                    "Then replace D by m in the operator polynomial."
+                ], r"\phi(D)y=0\quad\Longrightarrow\quad\phi(m)=0"),
+                section("Example", GREEN, [
+                    "The roots of this quadratic are m = 2 and m = 3."
+                ], r"(D^2-5D+6)y=0\quad\Rightarrow\quad m^2-5m+6=0")
+            ], ["A.E. means auxiliary equation.",
+                "The roots of the A.E. determine the complementary function y_c."], "1-1"),
+            card("General Solution: C.F. and P.I.", [
+                section("Complementary function", BLUE, [
+                    "y_c is obtained by solving the associated homogeneous equation."
+                ], r"\phi(D)y=0"),
+                section("Particular integral", GREEN, [
+                    "y_p is one particular solution of the non-homogeneous equation."
+                ], r"y_p=\frac{1}{\phi(D)}f(x)"),
+                section("Complete general solution", ORANGE, [
+                    "Add the complementary function and the particular integral."
+                ], r"y=y_c+y_p=\mathrm{C.F.}+\mathrm{P.I.}")
+            ], ["Find y_c from the A.E.; find y_p from the forcing function f(x).",
+                "Do not add a new arbitrary constant to y_p; constants are already included in y_c."], "0-3")
         ]
     },
     {
-        "name": "Constant Coefficients", "accent": "#22A55B",
+        "name": "General Method", "accent": "#22A55B",
         "cards": [
-            {
-                "title": "Differential Operator D",
-                "sections": [
-                    ("Meaning", BLUE, [
-                        "D represents differentiation with respect to x.",
-                        "D^2 means the second derivative; D^3 means the third derivative."
-                    ], "D = d/dx"),
-                    ("Operator form", GREEN, [
-                        "A constant-coefficient equation can be written as a polynomial in D."
-                    ], "f(D)y = X(x)")
-                ],
-                "remember": [
-                    "D^n*y means the nth derivative of y.",
-                    "Operator notation makes equations easier to solve."
-                ]
-            },
-            {
-                "title": "Auxiliary Equation",
-                "sections": [
-                    ("How to form it", BLUE, [
-                        "Write the homogeneous equation in operator form.",
-                        "Replace D with m to form the auxiliary equation."
-                    ], "f(D)y = 0  ->  f(m) = 0"),
-                    ("Example", ORANGE, [
-                        "For y'' - 5y' + 6y = 0:"
-                    ], "m^2 - 5m + 6 = 0")
-                ],
-                "remember": [
-                    "The roots of the auxiliary equation determine CF.",
-                    "Find every root, including repeated roots."
-                ]
-            },
-            {
-                "title": "Distinct Real Roots",
-                "sections": [
-                    ("Rule", BLUE, [
-                        "If the auxiliary equation has distinct real roots m1, m2, ..., mn:"
-                    ], "CF = C1*exp(m1*x) + C2*exp(m2*x) + ..."),
-                    ("Example", GREEN, [
-                        "For roots 2 and 3:"
-                    ], "CF = C1*exp(2*x) + C2*exp(3*x)")
-                ],
-                "remember": [
-                    "Each distinct real root contributes one exponential term.",
-                    "Each term has its own arbitrary constant."
-                ]
-            },
-            {
-                "title": "Repeated Real Roots",
-                "sections": [
-                    ("Rule", BLUE, [
-                        "If m is a repeated root of multiplicity r:"
-                    ], "CF = exp(m*x)*(C1 + C2*x + ... + Cr*x^(r-1))"),
-                    ("Example", ORANGE, [
-                        "For a repeated root m = 2 of multiplicity 2:"
-                    ], "CF = (C1 + C2*x)*exp(2*x)")
-                ],
-                "remember": [
-                    "Multiply successive terms by increasing powers of x.",
-                    "Multiplicity determines the number of terms."
-                ]
-            },
-            {
-                "title": "Complex Roots",
-                "sections": [
-                    ("Complex conjugates", BLUE, [
-                        "For roots m = a + bi and m = a - bi, use a real-valued CF."
-                    ], "CF = exp(a*x)*(C1*cos(b*x) + C2*sin(b*x))"),
-                    ("Example", GREEN, [
-                        "For roots 2 + 3i and 2 - 3i:"
-                    ], "CF = exp(2*x)*(C1*cos(3*x) + C2*sin(3*x))")
-                ],
-                "remember": [
-                    "Complex roots occur in conjugate pairs for real coefficients.",
-                    "Use both sine and cosine terms."
-                ]
-            },
-            {
-                "title": "Particular Integral",
-                "sections": [
-                    ("Definition", BLUE, [
-                        "PI is a particular solution of the non-homogeneous equation."
-                    ], "PI = [1/f(D)]*X(x)"),
-                    ("General solution", GREEN, [
-                        "Add the particular integral to the complementary function."
-                    ], "y = CF + PI")
-                ],
-                "remember": [
-                    "CF is found from the homogeneous equation.",
-                    "PI accounts for the forcing function X(x)."
-                ]
-            }
+            card("C.F. for Distinct Real Roots", [
+                section("Rule", BLUE, [
+                    "If the A.E. has n distinct real roots m_1, m_2, ..., m_n, each root gives one exponential term."
+                ], r"y_c=C_1e^{m_1x}+C_2e^{m_2x}+\cdots+C_ne^{m_nx}"),
+                section("Example", GREEN, [
+                    "For the roots 2 and 3, write one term for each root."
+                ], r"y_c=C_1e^{2x}+C_2e^{3x}")
+            ], ["Every distinct real root contributes one arbitrary constant."], "1-2"),
+            card("C.F. for Repeated Real Roots", [
+                section("Repeated root", BLUE, [
+                    "If m is a real root repeated twice, multiply the second exponential term by x."
+                ], r"y_c=(C_1+C_2x)e^{mx}"),
+                section("Multiplicity three", GREEN, [
+                    "For a root repeated three times, include powers up to x squared."
+                ], r"y_c=(C_1+C_2x+C_3x^2)e^{mx}"),
+                section("General multiplicity", ORANGE, [
+                    "For multiplicity r, the polynomial multiplying the exponential has degree r minus one."
+                ], r"y_c=e^{mx}(C_1+C_2x+\cdots+C_rx^{r-1})")
+            ], ["The power of x increases from zero to r minus one."], "1-3"),
+            card("C.F. for Complex Conjugate Roots", [
+                section("Complex pair", BLUE, [
+                    "If the A.E. has roots a plus or minus i beta, combine the conjugate exponentials into real sine and cosine terms."
+                ], r"m=a\pm i\beta"),
+                section("Complementary function", GREEN, [
+                    "The real-valued C.F. contains both cosine and sine with the same exponential factor."
+                ], r"y_c=e^{ax}(C_1\cos\beta x+C_2\sin\beta x)"),
+                section("Example", ORANGE, [
+                    "For roots 2 plus or minus 3i:"
+                ], r"y_c=e^{2x}(C_1\cos 3x+C_2\sin 3x)")
+            ], ["Complex roots of a real-coefficient A.E. occur in conjugate pairs."], "1-4"),
+            card("General Method: Overall Procedure", [
+                section("Step 1 — operator form", BLUE, [
+                    "Write the given equation using D and identify phi(D) and f(x)."
+                ], r"\phi(D)y=f(x)"),
+                section("Step 2 — complementary function", GREEN, [
+                    "Put f(x) = 0, form the A.E., solve for its roots, and construct y_c."
+                ], r"\phi(m)=0\quad\Longrightarrow\quad y_c"),
+                section("Step 3 — particular integral", ORANGE, [
+                    "Apply the inverse operator to the right-hand side."
+                ], r"y_p=\frac{1}{\phi(D)}f(x)"),
+                section("Step 4 — final solution", PURPLE, [
+                    "Combine both parts and substitute the result into the original equation to check it."
+                ], r"\left[y=y_c+y_p\right]")
+            ], ["C.F. solves the homogeneous equation.",
+                "P.I. accounts for f(x).", "The complete solution is y_c + y_p."], "2-0"),
+            card("General Method for a First-Order Equation", [
+                section("Given form", BLUE, [
+                    "The notes demonstrate the first-order linear equation with constant m."
+                ], r"\frac{dy}{dx}-my=f(x)"),
+                section("Integrating factor", GREEN, [
+                    "Multiply throughout by the integrating factor e^{-mx}."
+                ], r"\mathrm{I.F.}=e^{\int -m\,dx}=e^{-mx}"),
+                section("Integrate", ORANGE, [
+                    "The left side becomes the derivative of y e^{-mx}. Integrate both sides."
+                ], r"\frac{d}{dx}(ye^{-mx})=e^{-mx}f(x)"),
+                section("Solution", PURPLE, [
+                    "Multiply by e^{mx} to obtain y."
+                ], r"y=e^{mx}\left[\int e^{-mx}f(x)\,dx+C\right]")
+            ], ["Use the integrating factor for a first-order linear equation.",
+                "The constant of integration is part of the complementary function."], "unit4-general-first-order"),
+            card("General PI by Inverse Operator", [
+                section("Starting formula", BLUE, [
+                    "For a constant-coefficient equation, write P.I. as the inverse operator acting on f(x)."
+                ], r"y_p=\frac{1}{\phi(D)}f(x)"),
+                section("Factor the operator", GREEN, [
+                    "When possible, factor phi(D) into simpler operators and apply them successively."
+                ], r"\phi(D)=(D-a)(D-b)"),
+                section("Integration form", ORANGE, [
+                    "For a first-order factor D-a, the inverse operator can be evaluated by integration."
+                ], r"\frac{1}{D-a}f(x)=e^{ax}\int e^{-ax}f(x)\,dx")
+            ], ["Keep the operator order clear.",
+                "Evaluate the integrations carefully; use integration by parts when needed."], "unit4-general-inverse-operator"),
         ]
     },
     {
-        "name": "General and Shortcut Methods", "accent": "#F08C1A",
+        "name": "Shortcut Methods", "accent": "#F08C1A",
         "cards": [
-            {
-                "title": "General Method for PI",
-                "sections": [
-                    ("Operator method", BLUE, [
-                        "Write the equation in standard operator form: f(D)y = X(x).",
-                        "Set X(x) = 0 and solve f(m) = 0 to obtain the complementary function (CF).",
-                        "Use the roots of the auxiliary equation to write CF, including repeated or complex-root cases.",
-                        "Find a particular integral (PI) by applying the inverse operator 1/f(D) to X(x).",
-                        "The complete solution is the sum of the complementary function and particular integral.",
-                        "Check your result by substituting it into the original differential equation."
-                    ], "PI = [1/f(D)]*X(x)"),
-                    ("Final solution", GREEN, [
-                        "Combine CF and PI."
-                    ], "y = CF + PI")
-                ],
-                "remember": [
-                    "CF comes from the associated homogeneous equation.",
-                    "PI is one solution that accounts for the non-zero right-hand side.",
-                    "The complete general solution is CF + PI."
-                ]
-            },
-            {
-                "title": "PI for Exponential Functions",
-                "sections": [
-                    ("Standard result", BLUE, [
-                        "For X(x) = exp(a*x), replace D by a if f(a) is not zero."
-                    ], "PI = exp(a*x)/f(a)"),
-                    ("Example", GREEN, [
-                        "For (D^2 - 5D + 6)y = exp(4*x):",
-                        "f(4) = 16 - 20 + 6 = 2."
-                    ], "PI = exp(4*x)/2"),
-                    ("Resonance case", ORANGE, [
-                        "If f(a) = 0 and a is a simple root, use the modified rule."
-                    ], "PI = x*exp(a*x)/f'(a)")
-                ],
-                "remember": [
-                    "Check the denominator before using the shortcut.",
-                    "If f(a) = 0, do not divide by zero."
-                ]
-            },
-            {
-                "title": "PI for Sine and Cosine",
-                "sections": [
-                    ("When the shortcut applies", BLUE, [
-                        "If f(D) contains only even powers of D, replace D^2 by -a^2.",
-                        "Then divide the given sine or cosine by the resulting non-zero number."
-                    ], "f(D) = g(D^2)  ->  g(-a^2)"),
-                    ("Important condition", ORANGE, [
-                        "The denominator must not be zero.",
-                        "If odd powers of D are present, use the full operator or complex-number method."
-                    ], "g(-a^2) != 0")
-                ],
-                "remember": [
-                    "Use D^2 = -a^2 only for an even polynomial in D.",
-                    "If the denominator is zero, use a modified method."
-                ]
-            },
-            {
-                "title": "PI for Polynomial Functions",
-                "sections": [
-                    ("Polynomial forcing", BLUE, [
-                        "For X(x) = x^n, expand the inverse operator when the expansion is valid."
-                    ], "PI = [1/f(D)]*x^n"),
-                    ("Finite expansion", GREEN, [
-                        "Higher derivatives of a polynomial eventually become zero.",
-                        "Stop when the next derivative is zero."
-                    ], "D^(n+1)*x^n = 0")
-                ],
-                "remember": [
-                    "Apply derivatives carefully.",
-                    "Only keep terms that are non-zero."
-                ]
-            },
-            {
-                "title": "Shortcut Methods: Quick Review",
-                "sections": [
-                    ("Identify the forcing function", BLUE, [
-                        "For exp(a*x), substitute D = a.",
-                        "For sin(a*x) or cos(a*x), substitute D^2 = -a^2.",
-                        "For x^n, use a finite derivative expansion."
-                    ], None),
-                    ("Check the condition", ORANGE, [
-                        "Check whether the resulting denominator is zero.",
-                        "If it is zero, use the appropriate modified rule."
-                    ], None)
-                ],
-                "remember": [
-                    "Identify X(x) before choosing a shortcut.",
-                    "Check all formula conditions."
-                ]
-            }
+            card("Shortcut 1: Exponential e^{ax}", [
+                section("Direct substitution", BLUE, [
+                    "For f(x) = e^{ax}, replace D by a in phi(D), provided phi(a) is not zero."
+                ], r"y_p=\frac{e^{ax}}{\phi(a)},\qquad\phi(a)\ne0"),
+                section("Failure case: simple root", ORANGE, [
+                    "If phi(a) = 0 and a is a simple root, use the modified formula."
+                ], r"y_p=\frac{x e^{ax}}{\phi'(a)},\qquad\phi'(a)\ne0"),
+                section("Repeated root", GREEN, [
+                    "If a is a root of multiplicity r, use the r-th derivative of phi."
+                ], r"y_p=\frac{x^r e^{ax}}{r!\,\phi^{(r)}(a)}")
+            ], ["First check phi(a).", "Never divide by zero."], "2-1"),
+            card("Shortcut 2: Exponential e^{ax}v", [
+                section("Shift rule", BLUE, [
+                    "When the right-hand side is e^{ax} times a function v(x), shift D to D+a."
+                ], r"\frac{1}{\phi(D)}\left(e^{ax}v\right)=e^{ax}\frac{1}{\phi(D+a)}v"),
+                section("Why it works", GREEN, [
+                    "Move the exponential outside, then operate on v(x) using the shifted operator."
+                ], r"e^{-ax}D e^{ax}=D+a")
+            ], ["This is the shift rule shown in the notes.",
+                "Replace every D in phi(D) by D+a."], "unit4-shortcut-shift"),
+            card("Shortcut 3: Exponential a^x", [
+                section("Convert the base", BLUE, [
+                    "Write a^x as an exponential with exponent x log(a)."
+                ], r"a^x=e^{x\log a}"),
+                section("Substitution", GREEN, [
+                    "Replace D by log(a), provided the denominator is non-zero."
+                ], r"y_p=\frac{a^x}{\phi(\log a)}")
+            ], ["Use log(a), not a, when the forcing term is a^x."], "unit4-shortcut-a-power-x"),
+            card("Shortcut 4: Constant Function", [
+                section("Direct substitution", BLUE, [
+                    "For a constant right-hand side k, replace D by zero."
+                ], r"f(x)=k\quad\Longrightarrow\quad y_p=\frac{k}{\phi(0)},\quad\phi(0)\ne0"),
+                section("Condition", ORANGE, [
+                    "If phi(0) = 0, the direct formula fails and a modified method is required."
+                ], r"\phi(0)=0")
+            ], ["A constant corresponds to D = 0."], "unit4-shortcut-constant"),
+            card("Shortcut 5: Sine and Cosine", [
+                section("Even polynomial rule", BLUE, [
+                    "For an even polynomial in D, replace D squared by minus a squared."
+                ], r"\phi(D)=g(D^2)\quad\Longrightarrow\quad D^2=-a^2"),
+                section("Direct formula", GREEN, [
+                    "Use this when g(-a^2) is non-zero."
+                ], r"y_p=\frac{\sin ax}{g(-a^2)}\quad\mathrm{or}\quad y_p=\frac{\cos ax}{g(-a^2)}"),
+                section("Failure case", ORANGE, [
+                    "If g(-a squared) = 0 for a simple root, use the modified resonance formula; sine and cosine have different phases."
+                ], r"\sin ax:\ y_p=-\frac{x\cos ax}{2a\,g'(-a^2)},\qquad \cos ax:\ y_p=\frac{x\sin ax}{2a\,g'(-a^2)}")
+            ], ["The D squared substitution applies to an even polynomial in D.",
+                "Check the denominator before using the shortcut."], "2-2"),
+            card("Shortcut 6: Polynomial Right-Hand Side", [
+                section("Polynomial rule", BLUE, [
+                    "For f(x) = x^n, expand the inverse operator in ascending powers of D when the expansion is valid."
+                ], r"y_p=\frac{1}{\phi(D)}x^n"),
+                section("Expansion idea", GREEN, [
+                    "Rewrite the denominator in the form 1 + X and use the geometric expansion."
+                ], r"\frac{1}{1+X}=1-X+X^2-X^3+\cdots"),
+                section("Stop the expansion", ORANGE, [
+                    "Because repeated differentiation eventually makes a polynomial zero, stop when the next derivative vanishes."
+                ], r"D^{n+1}x^n=0")
+            ], ["Apply D successively to the polynomial.",
+                "Do not keep terms whose derivatives are zero."], "2-3"),
+            card("Shortcut Methods: Quick Selection", [
+                section("Identify f(x)", BLUE, [
+                    "Choose the rule from the form of the right-hand side."
+                ], r"e^{ax}:D\to a,\quad a^x:D\to\log a,\quad k:D\to0,\quad \sin ax,\cos ax:D^2\to-a^2,\quad x^n:\mathrm{finite\ D-expansion}"),
+                section("Check first", ORANGE, [
+                    "If the substituted denominator is zero, use the corresponding failure or resonance rule."
+                ], r"\phi(a)=0\quad\mathrm{or}\quad g(-a^2)=0")
+            ], ["Identify the forcing function before choosing a shortcut.",
+                "Check all non-zero conditions."], "2-4"),
         ]
     },
     {
         "name": "Variation of Parameters", "accent": "#8B5CF6",
         "cards": [
-            {
-                "title": "Variation of Parameters",
-                "sections": [
-                    ("Purpose", BLUE, [
-                        "A method for finding PI of a non-homogeneous differential equation.",
-                        "It replaces arbitrary constants in CF with functions."
-                    ], None),
-                    ("Second-order standard form", GREEN, [
-                        "First divide through so the coefficient of y'' is 1."
-                    ], "y'' + P(x)*y' + Q(x)*y = R(x)")
-                ],
-                "remember": [
-                    "First find two independent homogeneous solutions.",
-                    "This method is useful when other PI methods are difficult."
-                ]
-            },
-            {
-                "title": "Wronskian and PI Formula",
-                "sections": [
-                    ("Homogeneous solutions", BLUE, [
-                        "Let y1 and y2 be independent solutions of the homogeneous equation."
-                    ], "CF = C1*y1 + C2*y2"),
-                    ("Wronskian", GREEN, [
-                        "The Wronskian is used in the variation of parameters formula."
-                    ], "W = y1*y2' - y2*y1'"),
-                    ("Particular integral", PURPLE, [
-                        "For y'' + P(x)*y' + Q(x)*y = R(x), use:"
-                    ], "PI = -y1*Integral(y2*R/W) + y2*Integral(y1*R/W)")
-                ],
-                "remember": [
-                    "The equation must first be in standard form.",
-                    "The two homogeneous solutions must be independent."
-                ]
-            },
-            {
-                "title": "Steps in Variation of Parameters",
-                "sections": [
-                    ("Procedure", BLUE, [
-                        "1. Convert the equation to standard form.",
-                        "2. Find y1 and y2 from the homogeneous equation.",
-                        "3. Calculate the Wronskian W.",
-                        "4. Substitute into the PI formula.",
-                        "5. Evaluate both integrals."
-                    ], None),
-                    ("Final answer", GREEN, [
-                        "Add PI to the complementary function."
-                    ], "y = C1*y1 + C2*y2 + PI")
-                ],
-                "remember": [
-                    "Divide by the coefficient of y'' first.",
-                    "Integration constants are included in CF."
-                ]
-            }
+            card("Variation of Parameters: Idea", [
+                section("Standard second-order equation", BLUE, [
+                    "First divide by the coefficient of y double-prime so its coefficient becomes one."
+                ], r"y''+P(x)y'+Q(x)y=f(x)"),
+                section("Complementary function", GREEN, [
+                    "Find two linearly independent solutions y_1 and y_2 of the homogeneous equation."
+                ], r"y_c=C_1y_1+C_2y_2"),
+                section("Assume a particular integral", ORANGE, [
+                    "Replace the constants C_1 and C_2 by functions u(x) and v(x)."
+                ], r"y_p=u y_1+v y_2")
+            ], ["Variation of parameters is used to find P.I.",
+                "The constants in C.F. are varied into functions."], "3-0"),
+            card("Wronskian W", [
+                section("Definition", BLUE, [
+                    "The Wronskian is the determinant formed from the two independent solutions and their first derivatives."
+                ], r"W=y_1y_2'-y_2y_1'"),
+                section("Use", GREEN, [
+                    "Calculate W before evaluating u and v."
+                ], r"W\ne0")
+            ], ["Use the same y_1 and y_2 found from the homogeneous equation."], "3-1"),
+            card("Variation of Parameters: Find u and v", [
+                section("Formula for u", BLUE, [
+                    "Integrate minus y_2 times f(x), divided by W."
+                ], r"u=-\int\frac{y_2 f(x)}{W}\,dx"),
+                section("Formula for v", GREEN, [
+                    "Integrate y_1 times f(x), divided by W."
+                ], r"v=\int\frac{y_1 f(x)}{W}\,dx"),
+                section("Particular integral", PURPLE, [
+                    "Substitute u and v into the assumed form."
+                ], r"y_p=u y_1+v y_2")
+            ], ["The minus sign belongs in the formula for u.",
+                "Do not add separate constants of integration to u and v; they are absorbed into C.F."], "unit4-variation-uv"),
+            card("Variation of Parameters: Full Procedure", [
+                section("Steps", BLUE, [
+                    "1. Write the equation in standard form.",
+                    "2. Solve the homogeneous equation to obtain y_1 and y_2.",
+                    "3. Find the Wronskian W.",
+                    "4. Calculate u and v using the two integrals.",
+                    "5. Form y_p = u y_1 + v y_2."
+                ], None),
+                section("Complete solution", GREEN, [
+                    "Add the particular integral to the complementary function."
+                ], r"y=y_c+y_p=C_1y_1+C_2y_2+u y_1+v y_2")
+            ], ["Standard form is essential.",
+                "The two homogeneous solutions must be linearly independent."], "3-2"),
         ]
     },
     {
         "name": "Engineering Applications", "accent": "#E5484D",
         "cards": [
-            {
-                "title": "Electrical Circuit Applications",
-                "sections": [
-                    ("Basic idea", BLUE, [
-                        "Differential equations describe changing current, charge and voltage.",
-                        "Circuit elements introduce derivatives and integrals."
-                    ], None),
-                    ("Circuit elements", GREEN, [
-                        "Resistor: V_R = R*i",
-                        "Inductor: V_L = L*(di/dt)",
-                        "Capacitor: V_C = q/C"
-                    ], None)
-                ],
-                "remember": [
-                    "Current i = dq/dt.",
-                    "Inductors and capacitors introduce differential terms."
-                ]
-            },
-            {
-                "title": "RL Circuit",
-                "sections": [
-                    ("Series RL circuit", BLUE, [
-                        "Apply Kirchhoff's voltage law to the series circuit."
-                    ], "L*(di/dt) + R*i = E(t)"),
-                    ("Symbols", GREEN, [
-                        "L = inductance; R = resistance.",
-                        "E(t) = applied voltage; i = current."
-                    ], None)
-                ],
-                "remember": [
-                    "An RL circuit gives a first-order differential equation.",
-                    "Current changes with time."
-                ]
-            },
-            {
-                "title": "RC Circuit",
-                "sections": [
-                    ("Series RC circuit", BLUE, [
-                        "Use q for the charge stored in the capacitor.",
-                        "Current is i = dq/dt."
-                    ], "R*(dq/dt) + q/C = E(t)"),
-                    ("Symbols", GREEN, [
-                        "R = resistance; C = capacitance.",
-                        "E(t) = applied voltage."
-                    ], None)
-                ],
-                "remember": [
-                    "RC circuits describe capacitor charging and discharging.",
-                    "The equation is first order in charge."
-                ]
-            },
-            {
-                "title": "RLC Circuit",
-                "sections": [
-                    ("Series RLC circuit", BLUE, [
-                        "Apply Kirchhoff's voltage law around the series loop."
-                    ], "L*q'' + R*q' + q/C = E(t)"),
-                    ("Symbols", GREEN, [
-                        "L = inductance; R = resistance.",
-                        "C = capacitance; q = charge.",
-                        "The first derivative of charge is current; its second derivative is the rate of change of current."
-                    ], None)
-                ],
-                "remember": [
-                    "A series RLC circuit gives a second-order DE.",
-                    "The equation describes circuit transients."
-                ]
-            },
-            {
-                "title": "Kirchhoff's Voltage Law",
-                "sections": [
-                    ("KVL", BLUE, [
-                        "The algebraic sum of voltages around a closed loop is zero.",
-                        "It is used to construct circuit differential equations."
-                    ], "V_R + V_L + V_C = E(t)"),
-                    ("Application", GREEN, [
-                        "Write voltage drops across R, L and C.",
-                        "Equate their sum to the source voltage."
-                    ], None)
-                ],
-                "remember": [
-                    "Resistor voltage = R*i.",
-                    "Inductor voltage = L*(di/dt).",
-                    "Capacitor voltage = q/C."
-                ]
-            }
+            card("Mass-Spring System", [
+                section("Restoring force", BLUE, [
+                    "A spring exerts a restoring force opposite to displacement x."
+                ], r"F_s=-kx"),
+                section("Equation of motion", GREEN, [
+                    "By Newton's second law, mass times acceleration equals the net force. For free undamped motion:"
+                ], r"m\frac{d^2x}{dt^2}+kx=0"),
+                section("Natural frequency", ORANGE, [
+                    "The natural angular frequency depends on spring stiffness and mass."
+                ], r"\omega_n=\sqrt{\frac{k}{m}}")
+            ], ["m is mass, k is spring constant, and x is displacement.",
+                "The model is a second-order homogeneous linear DE."], "unit4-mass-spring"),
+            card("Damped and Forced Spring System", [
+                section("Full equation", BLUE, [
+                    "Damping force opposes velocity; F(t) is an external applied force."
+                ], r"m x''+c x'+kx=F(t)"),
+                section("Meaning of terms", GREEN, [
+                    "m x double-prime is the inertia term; c x-prime is damping; kx is the spring restoring term."
+                ], r"m\frac{d^2x}{dt^2}+c\frac{dx}{dt}+kx=F(t)"),
+                section("Free and forced motion", ORANGE, [
+                    "Free motion has no external force; forced motion has a non-zero applied force."
+                ], r"F(t)=0\quad\mathrm{(free)},\qquad F(t)\ne0\quad\mathrm{(forced)}")
+            ], ["c is the damping coefficient.",
+                "The equation is second order because acceleration is the highest derivative."], "unit4-damped-spring"),
+            card("Electrical Circuit: Basic Relations", [
+                section("Current and charge", BLUE, [
+                    "Current is the rate of change of charge."
+                ], r"i=\frac{dq}{dt}"),
+                section("Resistor", GREEN, [
+                    "Voltage across a resistor is resistance multiplied by current."
+                ], r"V_R=Ri"),
+                section("Inductor and capacitor", ORANGE, [
+                    "Inductor voltage depends on the rate of change of current; capacitor voltage depends on charge."
+                ], r"V_L=L\frac{di}{dt},\qquad V_C=\frac{q}{C}")
+            ], ["R is resistance, L is inductance, and C is capacitance.",
+                "Use i = dq/dt to convert between charge and current."], "4-0"),
+            card("Series RL Circuit", [
+                section("Kirchhoff's voltage law", BLUE, [
+                    "The sum of the resistor and inductor voltage drops equals the applied voltage E(t)."
+                ], r"L\frac{di}{dt}+Ri=E(t)"),
+                section("Order", GREEN, [
+                    "The highest derivative is the first derivative of current, so this is a first-order DE."
+                ], r"\frac{di}{dt}")
+            ], ["L is inductance; R is resistance; E(t) is the source voltage."], "4-1"),
+            card("Series RC Circuit", [
+                section("Equation in charge", BLUE, [
+                    "Use i = dq/dt and capacitor voltage q/C."
+                ], r"R\frac{dq}{dt}+\frac{q}{C}=E(t)"),
+                section("Order", GREEN, [
+                    "The equation is first order in charge q."
+                ], r"i=\frac{dq}{dt}")
+            ], ["The equation models charging and discharging of a capacitor."], "4-2"),
+            card("Series RLC Circuit", [
+                section("Equation in charge", BLUE, [
+                    "Apply Kirchhoff's voltage law to the resistor, inductor and capacitor."
+                ], r"L\frac{d^2q}{dt^2}+R\frac{dq}{dt}+\frac{q}{C}=E(t)"),
+                section("Order", GREEN, [
+                    "The highest derivative is the second derivative of charge."
+                ], r"\frac{d^2q}{dt^2}")
+            ], ["The series RLC equation is second order.",
+                "The current is the first derivative of charge."], "4-3"),
+            card("Kirchhoff's Voltage Law", [
+                section("Law", BLUE, [
+                    "The algebraic sum of voltage drops around a closed loop equals the applied source voltage."
+                ], r"V_R+V_L+V_C=E(t)"),
+                section("Substitute element relations", GREEN, [
+                    "Use the resistor, inductor and capacitor voltage relations to form the circuit DE."
+                ], r"Ri+L\frac{di}{dt}+\frac{q}{C}=E(t)")
+            ], ["KVL is the starting point for series RL, RC and RLC circuit equations."], "4-4"),
         ]
     }
 ]
 
-# Organize the syllabus into the five sections shown inside Unit 4.
-_old_topics = TOPICS
-# Keep the original progress IDs so existing bookmarks and revision marks survive.
-for _old_topic_index, _old_topic in enumerate(_old_topics):
-    for _old_card_index, _old_card in enumerate(_old_topic["cards"]):
-        _old_card["_stable_id"] = f"{_old_topic_index}-{_old_card_index}"
-_fundamentals = next(t for t in _old_topics if t["name"] == "Fundamentals")["cards"]
-_constant = next(t for t in _old_topics if t["name"] == "Constant Coefficients")["cards"]
-_general_shortcuts = next(t for t in _old_topics if t["name"] == "General and Shortcut Methods")["cards"]
-_variation = next(t for t in _old_topics if t["name"] == "Variation of Parameters")["cards"]
-_engineering = next(t for t in _old_topics if t["name"] == "Engineering Applications")["cards"]
-
-_mass_spring_cards = [
-    {
-        "title": "Mass-Spring System",
-        "sections": [
-            ("Physical model", BLUE, [
-                "A mass attached to a spring moves when displaced from its equilibrium position.",
-                "The spring exerts a restoring force opposite to displacement: F = -kx.",
-                "Newton's second law gives mass times acceleration equal to the net force."
-            ], "m*x'' + k*x = 0"),
-            ("Meaning of symbols", GREEN, [
-                "Here, m denotes mass, k denotes spring stiffness, and x is displacement from equilibrium.",
-                "x'' is acceleration. The equation describes free, undamped vibration."
-            ], None)
-        ],
-        "remember": [
-            "The restoring force is proportional to displacement and acts in the opposite direction.",
-            "The undamped free mass-spring model is a second-order linear DE."
-        ]
-    },
-    {
-        "title": "Damped and Forced Spring System",
-        "sections": [
-            ("Full model", BLUE, [
-                "A damper adds a force proportional to velocity, opposing motion.",
-                "An external force F(t) can drive the system."
-            ], "m*x'' + c*x' + k*x = F(t)"),
-            ("Types of motion", GREEN, [
-                "Here, m is mass, c is the damping coefficient, and k is spring stiffness.",
-                "F(t) is the applied force, x' is velocity, and x'' is acceleration.",
-                "With F(t) = 0 the motion is free; with F(t) not zero it is forced."
-            ], None),
-            ("Why it matters", ORANGE, [
-                "The solution predicts displacement over time and helps study vibration and resonance.",
-                "The characteristic roots describe whether motion is underdamped, critically damped or overdamped."
-            ], None)
-        ],
-        "remember": [
-            "Mass contributes the second derivative, damping the first derivative, and the spring the displacement term.",
-            "This is a direct engineering application of a second-order linear DE."
-        ]
-    }
-]
-
-TOPICS = [
-    {"name": "Definition and Standard Form", "accent": "#3B82F6",
-     "cards": _fundamentals + _constant[:2]},
-    {"name": "General Method", "accent": "#22A55B",
-     "cards": _constant[2:] + _general_shortcuts[:1]},
-    {"name": "Shortcut Methods", "accent": "#F08C1A",
-     "cards": _general_shortcuts[1:]},
-    {"name": "Variation of Parameters", "accent": "#8B5CF6",
-     "cards": _variation},
-    {"name": "Engineering Applications", "accent": "#E5484D",
-     "cards": _engineering + _mass_spring_cards}
-]
-
-# Give every card a unique ID and its topic name.
+# Preserve the IDs used by the previous app wherever the corresponding cards remain.
+# New cards receive stable Unit 4 IDs, so progress is retained across future edits.
 for topic_index, topic in enumerate(TOPICS):
-    for card_index, card in enumerate(topic["cards"]):
-        card["id"] = card.pop("_stable_id", f"mass-spring-{card_index}")
-        card["topic"] = topic["name"]
+    for card_index, item in enumerate(topic["cards"]):
+        item["id"] = item.pop("_stable_id", f"unit4-{topic_index}-{card_index}")
+        item["topic"] = topic["name"]
 
 SAVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "flashcard_progress.json")
 
@@ -567,8 +426,10 @@ def label(text, css="", wrap=True, align=None):
 
 
 def to_mathtext(source):
-    """Convert the app's compact equation notation into LaTeX MathText."""
+    """Return LaTeX MathText, preserving expressions already written in LaTeX."""
     value = source.strip().strip('$')
+    if "\\" in value:
+        return "$" + value + "$"
     value = value.replace('...', r'\ldots ')
     value = value.replace('!=', r'\ne ')
     value = value.replace('->', r'\longrightarrow ')
@@ -589,45 +450,8 @@ def to_mathtext(source):
 
 
 def equation_part(line):
-    """Render only standalone equations, never fragments of normal prose.
-
-    Explanatory sentences are always kept as plain text. An equation may be
-    supplied on its own or after a short label ending in a colon.
-    """
-    text = line.strip()
-    prefix = ""
-
-    if ":" in text:
-        possible_prefix, candidate = text.split(":", 1)
-        candidate = candidate.strip().rstrip(".")
-        # A colon is a safe boundary only when the text after it is an
-        # equation by itself. This prevents words after '=' being swallowed.
-        if candidate and "=" in candidate:
-            prefix = possible_prefix.strip() + ":"
-            text = candidate
-        else:
-            return None
-    else:
-        text = text.rstrip(".")
-
-    # Require a compact expression on both sides of '='. No natural-language
-    # words such as "has", "order", "degree", "and", or "substitute" pass.
-    if "=" not in text or len(text) > 150:
-        return None
-    if re.search(r"[!?]", text):
-        return None
-
-    allowed_words = {"sin", "cos", "tan", "exp", "log", "ln", "CF", "PI"}
-    words = re.findall(r"[A-Za-z]+", text)
-    if any(word not in allowed_words and len(word) > 1 for word in words):
-        return None
-
-    # Equation must contain a mathematical operator or derivative notation;
-    # this excludes accidental matches in ordinary sentences.
-    if not re.search(r"[+*/^()'0-9]", text):
-        return None
-
-    return (prefix, text) if prefix else ("", text)
+    """Do not parse prose for equations; formulas have dedicated LaTeX fields."""
+    return None
 
 
 class MathFormula(QLabel):

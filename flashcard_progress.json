@@ -19,8 +19,8 @@
   },
   "0-3": {
     "seen": true,
-    "revise": true,
-    "memo": false,
+    "revise": false,
+    "memo": true,
     "bm": false
   },
   "1-0": {
@@ -145,6 +145,54 @@
   },
   "mass-spring-6": {
     "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "unit4-general-first-order": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "unit4-general-inverse-operator": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "unit4-shortcut-shift": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "unit4-shortcut-a-power-x": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "unit4-shortcut-constant": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "unit4-variation-uv": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "unit4-mass-spring": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "unit4-damped-spring": {
+    "seen": false,
     "revise": false,
     "memo": false,
     "bm": false
