@@ -1,1 +1,158 @@
-{"0-0": {"seen": true, "revise": false, "memo": true, "bm": false}, "0-1": {"seen": true, "revise": false, "memo": true, "bm": true}, "0-2": {"seen": true, "revise": false, "memo": true, "bm": false}, "1-0": {"seen": true, "revise": false, "memo": true, "bm": false}, "1-1": {"seen": true, "revise": true, "memo": false, "bm": false}, "1-2": {"seen": true, "revise": false, "memo": true, "bm": false}, "2-0": {"seen": true, "revise": false, "memo": true, "bm": false}, "2-1": {"seen": true, "revise": false, "memo": true, "bm": false}, "2-2": {"seen": true, "revise": false, "memo": false, "bm": false}}
+{
+  "u3|Exact Equations|First-Order, First-Degree DE": {
+    "seen": true,
+    "revise": true,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Exact Equations|Exact Differential Equation": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Exact Equations|General Solution": {
+    "seen": true,
+    "revise": false,
+    "bookmark": true,
+    "memorized": false
+  },
+  "u3|Exact Equations|Homogeneous: How to Check": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Integrating Factors|Non-Exact Equations": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Integrating Factors|Rule 1: Homogeneous": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Integrating Factors|Rule 2: y f(xy) dx + x g(xy) dy = 0": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Integrating Factors|Rule 3: Function of x Only": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Integrating Factors|Rule 4: Function of y Only": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Solved Examples|Exact: Trig and Exponential": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Solved Examples|Rule 1 Example": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Solved Examples|Rule 2 Example": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Solved Examples|Rule 3 Example": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Solved Examples|Rule 4 Example": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Solved Examples|Rule 3 Example (Trig)": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Circuits|Circuit Building Blocks": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Circuits|R-L Series Circuit": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Circuits|R-C Series Circuit": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Circuits|Circuit Numericals": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Growth & Decay|Law of Growth and Decay": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Growth & Decay|Yeast Ferment Example": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Growth & Decay|Half-Life": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Growth & Decay|Conversion of a Substance": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Formula Sheet|Derivatives": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Formula Sheet|Integrals": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  },
+  "u3|Formula Sheet|Inverse Trig Integrals": {
+    "seen": true,
+    "revise": false,
+    "bookmark": false,
+    "memorized": false
+  }
+}
