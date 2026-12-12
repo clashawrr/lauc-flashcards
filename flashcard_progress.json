@@ -1,1 +1,152 @@
-{"0-0": {"seen": true, "revise": false, "memo": true, "bm": false}, "0-1": {"seen": true, "revise": false, "memo": true, "bm": true}, "0-2": {"seen": true, "revise": false, "memo": true, "bm": false}, "1-0": {"seen": true, "revise": false, "memo": true, "bm": false}, "1-1": {"seen": true, "revise": true, "memo": false, "bm": false}, "1-2": {"seen": true, "revise": false, "memo": true, "bm": false}, "2-0": {"seen": true, "revise": false, "memo": true, "bm": false}, "2-1": {"seen": true, "revise": false, "memo": true, "bm": false}, "2-2": {"seen": true, "revise": false, "memo": false, "bm": false}}
+{
+  "0-0": {
+    "seen": true,
+    "revise": false,
+    "memo": true,
+    "bm": false
+  },
+  "0-1": {
+    "seen": true,
+    "revise": false,
+    "memo": true,
+    "bm": true
+  },
+  "0-2": {
+    "seen": true,
+    "revise": true,
+    "memo": false,
+    "bm": false
+  },
+  "0-3": {
+    "seen": true,
+    "revise": true,
+    "memo": false,
+    "bm": false
+  },
+  "1-0": {
+    "seen": true,
+    "revise": false,
+    "memo": true,
+    "bm": false
+  },
+  "1-1": {
+    "seen": true,
+    "revise": false,
+    "memo": true,
+    "bm": false
+  },
+  "1-2": {
+    "seen": true,
+    "revise": false,
+    "memo": true,
+    "bm": false
+  },
+  "1-3": {
+    "seen": true,
+    "revise": false,
+    "memo": true,
+    "bm": false
+  },
+  "1-4": {
+    "seen": true,
+    "revise": false,
+    "memo": true,
+    "bm": false
+  },
+  "1-5": {
+    "seen": true,
+    "revise": false,
+    "memo": true,
+    "bm": false
+  },
+  "2-0": {
+    "seen": true,
+    "revise": false,
+    "memo": true,
+    "bm": false
+  },
+  "2-1": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "2-2": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "2-3": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "2-4": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "3-0": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "3-1": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "3-2": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "4-0": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "4-1": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "4-2": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "4-3": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "4-4": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "mass-spring-5": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "mass-spring-6": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  }
+}
