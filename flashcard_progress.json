@@ -1,9 +1,9 @@
 {
   "u3|Exact Equations|First-Order, First-Degree DE": {
     "seen": true,
-    "revise": true,
-    "bookmark": false,
-    "memorized": false
+    "revise": false,
+    "bookmark": true,
+    "memorized": true
   },
   "u3|Exact Equations|Exact Differential Equation": {
     "seen": true,
@@ -154,5 +154,59 @@
     "revise": false,
     "bookmark": false,
     "memorized": false
+  },
+  "0-0": {
+    "seen": true,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "0-1": {
+    "seen": false,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "0-2": {
+    "seen": false,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "1-0": {
+    "seen": false,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "1-1": {
+    "seen": false,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "1-2": {
+    "seen": false,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "2-0": {
+    "seen": false,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "2-1": {
+    "seen": false,
+    "revise": false,
+    "memo": false,
+    "bm": false
+  },
+  "2-2": {
+    "seen": false,
+    "revise": false,
+    "memo": false,
+    "bm": false
   }
 }

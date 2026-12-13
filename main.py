@@ -16,26 +16,26 @@ from PySide6.QtWidgets import (
 )
 
 # ---------- Original dark theme colours ----------
-BG = "#12161C"          # original dark background
-PANEL = "#1C222B"       # original dark panels
-LINE = "#2A323E"        # original subtle borders
-TXT = "#E8ECF2"         # light text on dark background
-MUTED = "#8A94A3"       # secondary text
-PAPER = "#FCFBF6"       # original cream flashcard surface
-INK = "#1B1F3B"         # dark text on the cream card
+BG = "#12161C"
+PANEL = "#1C222B"
+LINE = "#2A323E"
+TXT = "#E8ECF2"
+MUTED = "#8A94A3"
+PAPER = "#FCFBF6"
+INK = "#1B1F3B"
 
-# Original pastel highlights used inside the flashcards.
+# Pastel colours matching the reference flashcard.
 PINK = "#F9E9EB"
 LAVENDER = "#F0EAF8"
 MINT = "#EAF4ED"
 YELLOW = "#FBF5DE"
 
-# Original topic colours: (accent border, light highlight fill).
+# Section colours matching the blue, green and purple boxes in the reference.
 COLOURS = {
-    "blue": ("#648CCB", "#EAF1FB"),
-    "green": ("#6DAB88", "#EAF4ED"),
+    "blue": ("#3885FF", "#EEF5FF"),
+    "green": ("#16A85B", "#EEFAF2"),
     "orange": ("#D99A52", "#FBF0E1"),
-    "purple": ("#9A83C4", "#F0EAF8"),
+    "purple": ("#8955FF", "#F4EFFF"),
     "red": ("#D77F8A", "#F9E9EB"),
     "yellow": ("#C5A64E", "#FBF5DE"),
 }
@@ -376,15 +376,14 @@ class Window(QWidget):
         topic_label = label(f"{card['topic']}  /  {card['title']}", f"font-size:12px;color:{MUTED};")
         layout.addWidget(topic_label)
 
+        # The card background is set by scroll_area() below.
         paper = QWidget()
-        paper.setObjectName("flashcardPaper")
-        paper.setStyleSheet(f"QWidget#flashcardPaper{{background:{PAPER};border:1px solid {LINE};border-radius:17px;}}")
         page = QVBoxLayout(paper)
         page.setContentsMargins(22, 20, 22, 20)
         page.setSpacing(12)
 
         card_title = label(card["title"],
-                           f"font-family:'{self.heading_font}';color:{TXT};font-size:24px;font-weight:bold;",
+                           f"font-family:'{self.heading_font}';color:{INK};font-size:24px;font-weight:bold;",
                            Qt.AlignCenter)
         page.addWidget(card_title)
         underline = QFrame()
@@ -408,13 +407,32 @@ class Window(QWidget):
                 inside.addWidget(formula_box)
             page.addWidget(coloured)
 
-        remember, remember_layout = box(YELLOW, "#D7BD69", 11, 1)
-        remember_layout.addWidget(label("★  REMEMBER", "font-size:14px;font-weight:bold;color:#8A7130;"))
+        # Yellow Remember heading and a purple content box, matching the reference.
+        remember_title = label(
+            "Remember",
+            "font-size:14px;font-weight:bold;color:#1B1F3B;"
+        )
+        remember_title.setStyleSheet(
+            f"color:{INK};"
+            "font-size:14px;"
+            "font-weight:bold;"
+            "background:#FFE58F;"
+            "border:1px solid #E6B800;"
+            "border-radius:7px;"
+            "padding:7px 18px;"
+        )
+        remember_title.setMaximumWidth(135)
+        page.addWidget(remember_title)
+
+        remember, remember_layout = box("#F4EFFF", "#8955FF", 11, 2)
         for point in card.get("remember", []):
-            remember_layout.addWidget(label("✓  " + point, f"font-size:13px;color:{INK};"))
+            remember_layout.addWidget(
+                label("✓  " + point, f"font-size:13px;color:{INK};")
+            )
         page.addWidget(remember)
+
         page.addStretch()
-        layout.addWidget(scroll_area(paper, BG), 1)
+        layout.addWidget(scroll_area(paper, PAPER), 1)
 
         if status["memorized"]:
             message, colour = "Status: Memorized", "#6DAB88"
