@@ -1,10 +1,10 @@
 
-# LAUC - Linear Differential Equations Flash Cards
+# LAUC - Combined Unit 3 and Unit 4 Flash Cards
 # Setup: pip3 install PySide6 matplotlib
-# Run:   python3 lauc_flashcards.py
+# Run:   python3 lauc_flashcards_merged.py
 # Keys: Left/Right = Previous/Next, Esc = Home, B = Bookmark
 # Progress is saved in flashcard_progress.json.
-# Equations are rendered with Matplotlib MathText (LaTeX-style notation).
+# Unit 3 and Unit 4 content is embedded in this single file.\n# Equations are rendered with Matplotlib MathText (LaTeX-style notation).
 
 import json
 import os
@@ -381,6 +381,52 @@ TOPICS = [
     }
 ]
 
+UNIT4_TOPICS = TOPICS
+
+# Unit 3 content embedded directly from the supplied unit3.py.
+UNIT3_RAW = [{'name': 'Exact Equations', 'colour': 'blue', 'cards': [{'title': 'First-Order, First-Degree DE', 'sections': [{'heading': 'Forms', 'colour': 'blue', 'points': ['dy/dx = M(x, y) / N(x, y)', 'Can be rewritten in the standard form below.'], 'formula': 'M dx + N dy = 0'}, {'heading': 'Linear DE (LDE)', 'colour': 'green', 'points': ['dy/dx + P y = Q, with P and Q functions of x.'], 'formula': 'IF = e^(∫P dx),   y·IF = ∫Q·IF dx + C'}], 'remember': ['Order = number of arbitrary constants in the general solution.']}, {'title': 'Exact Differential Equation', 'sections': [{'heading': 'Definition', 'colour': 'blue', 'points': ['M dx + N dy = 0 is exact if some function u(x, y) exists with:'], 'formula': 'M dx + N dy = du'}, {'heading': 'Test (important)', 'colour': 'orange', 'points': ['Differentiate M by y and N by x. They must match.'], 'formula': '∂M/∂y = ∂N/∂x'}], 'remember': ['∂ is a partial derivative: treat the other letter as a constant.']}, {'title': 'General Solution', 'sections': [{'heading': 'Usual form', 'colour': 'green', 'points': ['Integrate M keeping y constant.', 'Then add only the terms of N free from x.'], 'formula': r'\underset{\text{y const}}{\int} M\,dx + \underset{\text{terms free from x}}{\int} N\,dy = C'}, {'heading': 'Alternate form', 'colour': 'purple', 'points': ['Use this if ∫M dx is difficult.'], 'formula': r'\underset{\text{x const}}{\int} N\,dy + \underset{\text{terms free from y}}{\int} M\,dx = C'}], 'remember': ['C is the arbitrary constant.']}, {'title': 'Homogeneous: How to Check', 'sections': [{'heading': 'Degree test', 'colour': 'blue', 'points': ['Every term in M and N has the same total degree.'], 'formula': ''}, {'heading': 'Scaling test', 'colour': 'green', 'points': ['Put x → xt, y → yt. A power of t must come out common and cancel.'], 'formula': ''}, {'heading': 'Counter-example', 'colour': 'red', 'points': ['(x² + y² + 1) dx + (y² + xy) dy = 0 is NOT homogeneous: the 1 has degree 0.'], 'formula': ''}], 'remember': ['Same degree everywhere = homogeneous.']}]}, {'name': 'Integrating Factors', 'colour': 'purple', 'cards': [{'title': 'Non-Exact Equations', 'sections': [{'heading': 'When', 'colour': 'red', 'points': ['The exactness test fails.'], 'formula': '∂M/∂y ≠ ∂N/∂x'}, {'heading': 'Fix', 'colour': 'green', 'points': ['Multiply the whole equation by an integrating factor (IF).', 'Then solve it as exact.'], 'formula': ''}], 'remember': ['Any non-zero constant multiple of an IF is also an IF.']}, {'title': 'Rule 1: Homogeneous', 'sections': [{'heading': 'Use when', 'colour': 'blue', 'points': ['M dx + N dy = 0 is homogeneous.'], 'formula': 'IF = 1 / (xM + yN),   xM + yN ≠ 0'}], 'remember': ['Homogeneous goes with PLUS.']}, {'title': 'Rule 2: y f(xy) dx + x g(xy) dy = 0', 'sections': [{'heading': 'Use when', 'colour': 'orange', 'points': ['y is common in M, x is common in N, and the rest depends on the product xy.'], 'formula': 'IF = 1 / (xM − yN),   xM − yN ≠ 0'}], 'remember': ['This form goes with MINUS.']}, {'title': 'Rule 3: Function of x Only', 'sections': [{'heading': 'Check', 'colour': 'blue', 'points': ['Divide the difference by N.'], 'formula': '(1/N)(∂M/∂y − ∂N/∂x) = f(x)'}, {'heading': 'Then', 'colour': 'green', 'points': ['Use:'], 'formula': 'IF = e^(∫f(x) dx)'}], 'remember': ["Divide by N: M's derivative comes first."]}, {'title': 'Rule 4: Function of y Only', 'sections': [{'heading': 'Check', 'colour': 'blue', 'points': ['Divide the difference by M.'], 'formula': '(1/M)(∂N/∂x − ∂M/∂y) = f(y)'}, {'heading': 'Then', 'colour': 'green', 'points': ['Use:'], 'formula': 'IF = e^(∫f(y) dy)'}], 'remember': ["Divide by M: N's derivative comes first."]}]}, {'name': 'Solved Examples', 'colour': 'green', 'cards': [{'title': 'Exact: Trig and Exponential', 'sections': [{'heading': 'Question', 'colour': 'blue', 'points': ['(sin x cos y + e^2x) dx + (cos x sin y + tan y) dy = 0'], 'formula': ''}, {'heading': 'Test', 'colour': 'green', 'points': ['Both partial derivatives equal −sin x sin y, so it is exact.'], 'formula': ''}], 'remember': ['−cos x cos y + e^2x/2 + ln|sec y| = C']}, {'title': 'Rule 1 Example', 'sections': [{'heading': 'Question', 'colour': 'blue', 'points': ['x(x − y) dy/dx = y(x + y)', 'M = xy + y²,  N = xy − x²'], 'formula': 'IF = 1/(2xy²)'}, {'heading': 'After multiplying', 'colour': 'orange', 'points': ["M' = 1/(2y) + 1/(2x)", "N' = −x/(2y²) + 1/(2y)"], 'formula': ''}], 'remember': ['x/y + log x + log y = C']}, {'title': 'Rule 2 Example', 'sections': [{'heading': 'Question', 'colour': 'blue', 'points': ['(x²y² + 2) y dx + (2 − x²y²) x dy = 0'], 'formula': 'IF = 1/(2x³y³)'}], 'remember': ['log(x/y) − 1/(x²y²) = C']}, {'title': 'Rule 3 Example', 'sections': [{'heading': 'Question', 'colour': 'blue', 'points': ['(x² + y² + 1) dx − 2xy dy = 0'], 'formula': 'f(x) = −2/x,   IF = 1/x²'}], 'remember': ['x − y²/x − 1/x = C']}, {'title': 'Rule 4 Example', 'sections': [{'heading': 'Question', 'colour': 'blue', 'points': ['y log y dx + (x − log y) dy = 0'], 'formula': 'f(y) = −1/y,   IF = 1/y'}], 'remember': ['x log y − (log y)²/2 = C']}, {'title': 'Rule 3 Example (Trig)', 'sections': [{'heading': 'Question', 'colour': 'blue', 'points': ['(tan y − 3x⁴) dx − (x sec²y − x² cos y) dy = 0'], 'formula': 'f(x) = −2/x,   IF = 1/x²'}], 'remember': ['sin y − tan y/x − x³ = C']}]}, {'name': 'Circuits', 'colour': 'orange', 'cards': [{'title': 'Circuit Building Blocks', 'sections': [{'heading': 'Voltage drops', 'colour': 'blue', 'points': ['Resistor: V = IR', 'Inductor: V = L dI/dt', 'Capacitor: V = q/C'], 'formula': 'I = dq/dt,   q = ∫I dt'}], 'remember': ['Start with KVL: voltage drops add up to E.']}, {'title': 'R-L Series Circuit', 'sections': [{'heading': 'Equation', 'colour': 'blue', 'points': ['IR + L dI/dt = E'], 'formula': 'dI/dt + (R/L) I = E/L'}, {'heading': 'Solve', 'colour': 'green', 'points': ['IF = e^(Rt/L)', 'I = 0 at t = 0'], 'formula': 'I = (E/R)(1 − e^(−Rt/L))'}], 'remember': ['Maximum current = E/R, as t → ∞.']}, {'title': 'R-C Series Circuit', 'sections': [{'heading': 'Equation', 'colour': 'blue', 'points': ['IR + q/C = E'], 'formula': 'dq/dt + q/(RC) = E/R'}, {'heading': 'Solve', 'colour': 'green', 'points': ['IF = e^(t/RC)', 'q = 0 at t = 0'], 'formula': 'q = EC(1 − e^(−t/RC))'}, {'heading': 'Current', 'colour': 'orange', 'points': ['Differentiate q.'], 'formula': 'I = (E/R) e^(−t/RC)'}], 'remember': ['The coefficient of q is 1/(RC).']}, {'title': 'Circuit Numericals', 'sections': [{'heading': 'R-L', 'colour': 'blue', 'points': ['R = 20 Ω, L = 0.5 H, E = 20 V'], 'formula': 'I = 1 − e^(−40t)'}, {'heading': 'R-L', 'colour': 'green', 'points': ['R = 100 Ω, L = 0.5 H, E = 20 V'], 'formula': 'I = 0.2(1 − e^(−200t))'}, {'heading': 'R-C', 'colour': 'orange', 'points': ['R = 20 Ω, C = 0.01 F, E = 10 V'], 'formula': 'q = 0.1(1 − e^(−5t)),  I = 0.5 e^(−5t)'}], 'remember': ['Time for R-L current to reach 90% of maximum: t = (L/R) ln 10.']}]}, {'name': 'Growth & Decay', 'colour': 'red', 'cards': [{'title': 'Law of Growth and Decay', 'sections': [{'heading': 'Model', 'colour': 'blue', 'points': ['Rate of change is proportional to the amount present.'], 'formula': 'dy/dt = ky (growth),   dy/dt = −ky (decay)'}, {'heading': 'Integrated', 'colour': 'green', 'points': ['Separate variables and integrate between two times.'], 'formula': 'log(y₂/y₁) = ±k(t₂ − t₁)'}], 'remember': ['Here log means the natural log (ln).']}, {'title': 'Yeast Ferment Example', 'sections': [{'heading': 'Given', 'colour': 'blue', 'points': ['Growth is proportional to amount. It doubles in 3 hours.'], 'formula': 'k = (log 2)/3'}, {'heading': 'Answers', 'colour': 'green', 'points': ['After 9 hours: 8 times the start.', 'Becomes 16 times at t = 12 hours.'], 'formula': ''}], 'remember': ['Doubling every 3 h: 2, 4, 8, 16.']}, {'title': 'Half-Life', 'sections': [{'heading': 'Given', 'colour': 'blue', 'points': ['Mass m₁ at time t₁ and m₂ at time t₂.'], 'formula': ''}, {'heading': 'Result', 'colour': 'orange', 'points': ['Put y₂ = y₁/2 in the decay law.'], 'formula': 't½ = (t₂ − t₁) log 2 / log(m₁/m₂)'}], 'remember': ['m₁ > m₂ in decay, so the result is positive.']}, {'title': 'Conversion of a Substance', 'sections': [{'heading': 'Model', 'colour': 'blue', 'points': ['Rate is proportional to the UNCONVERTED amount, 100 − x.'], 'formula': 'log((100 − x)/100) = −kt'}, {'heading': 'Method', 'colour': 'green', 'points': ['Find k from the given data.', "Find the amount remaining x' at the new time."], 'formula': "Converted = 100 − x'"}], 'remember': ['x is what has converted; 100 − x is what remains.']}]}, {'name': 'Formula Sheet', 'colour': 'yellow', 'cards': [{'title': 'Derivatives', 'sections': [{'heading': 'Basics', 'colour': 'blue', 'points': ['xⁿ → n xⁿ⁻¹', 'log x → 1/x', 'eˣ → eˣ', 'aˣ → aˣ log a'], 'formula': ''}, {'heading': 'Trigonometry', 'colour': 'green', 'points': ['sin x → cos x', 'cos x → −sin x', 'tan x → sec²x', 'cot x → −cosec²x', 'sec x → sec x tan x', 'cosec x → −cosec x cot x'], 'formula': ''}], 'remember': ['sin ax → a cos ax: multiply by a.']}, {'title': 'Integrals', 'sections': [{'heading': 'Basics', 'colour': 'blue', 'points': ['∫xⁿ dx = xⁿ⁺¹/(n+1), n ≠ −1', '∫dx/x = log|x|', '∫eˣ dx = eˣ', '∫aˣ dx = aˣ/log a'], 'formula': ''}, {'heading': 'Trigonometry', 'colour': 'green', 'points': ['∫sin x dx = −cos x', '∫cos x dx = sin x', '∫tan x dx = log|sec x|', '∫sec²x dx = tan x', '∫cosec²x dx = −cot x'], 'formula': ''}], 'remember': ['∫cos ax dx = (sin ax)/a: divide by a.']}, {'title': 'Inverse Trig Integrals', 'sections': [{'heading': 'Standard results', 'colour': 'purple', 'points': ['∫dx/√(a² − x²) = sin⁻¹(x/a)', '∫dx/(x² + a²) = (1/a) tan⁻¹(x/a)', '∫dx/(x√(x² − a²)) = (1/a) sec⁻¹(x/a)'], 'formula': ''}], 'remember': ['The sin⁻¹ result has NO 1/a in front.']}]}]
+
+UNIT3_COLOURS = {
+    "blue": BLUE, "green": GREEN, "orange": ORANGE,
+    "purple": PURPLE, "red": RED, "yellow": YELLOW,
+}
+UNIT3_ACCENTS = {
+    "blue": "#3B82F6", "green": "#22A55B", "orange": "#F08C1A",
+    "purple": "#8B5CF6", "red": "#E5484D", "yellow": "#EAB308",
+}
+UNIT3_TOPICS = []
+for topic_index, raw_topic in enumerate(UNIT3_RAW):
+    converted_cards = []
+    for card_index, raw_card in enumerate(raw_topic['cards']):
+        converted_sections = []
+        for raw_section in raw_card['sections']:
+            palette = UNIT3_COLOURS.get(raw_section.get('colour', 'blue'), BLUE)
+            formula = raw_section.get('formula') or None
+            converted_sections.append(section(
+                raw_section.get('heading', ''), palette,
+                raw_section.get('points', []), formula
+            ))
+        converted_cards.append({
+            'title': raw_card['title'],
+            'sections': converted_sections,
+            'remember': raw_card.get('remember', []),
+            'id': f"u3-{topic_index}-{card_index}",
+            'topic': raw_topic['name'],
+        })
+    topic_colour = raw_topic.get('colour', 'blue')
+    UNIT3_TOPICS.append({
+        'name': raw_topic['name'],
+        'accent': UNIT3_ACCENTS.get(topic_colour, '#3B82F6'),
+        'cards': converted_cards,
+    })
+
+UNIT_TOPICS = {3: UNIT3_TOPICS, 4: UNIT4_TOPICS}
+UNIT_TITLES = {
+    1: "Unit 1", 2: "Unit 2",
+    3: "Unit 3: Differential Equations",
+    4: "Unit 4: Linear Differential Equations",
+}
+
 # Preserve the IDs used by the previous app wherever the corresponding cards remain.
 # New cards receive stable Unit 4 IDs, so progress is retained across future edits.
 for topic_index, topic in enumerate(TOPICS):
@@ -538,6 +584,7 @@ class Window(QWidget):
         layout.addWidget(self.stack)
 
         self.mode = "home"
+        self.current_unit = 4
         self.deck = []
         self.idx = 0
 
@@ -573,34 +620,92 @@ class Window(QWidget):
             old.deleteLater()
         self.stack.addWidget(widget)
 
-    # HOME PAGE: one entry point, as requested.
+    # HOME PAGE: four unit buttons, matching the original Unit 4 home-card style.
     def show_home(self):
         self.mode = "home"
         page = QWidget()
         v = QVBoxLayout(page)
         v.setContentsMargins(24, 28, 24, 24)
+        v.setSpacing(14)
         v.addStretch(1)
 
-        unit = Click(self.show_topics)
-        unit.setStyleSheet(
-            f"QFrame{{background:{PANEL};border:1px solid {PANEL_LINE};"
-            "border-radius:22px;}"
-            f"QFrame:hover{{border:2px solid #6EA8FF;}}"
-        )
-        unit.setMinimumHeight(230)
-        uv = QVBoxLayout(unit)
-        uv.setContentsMargins(24, 24, 24, 24)
-        uv.addStretch(1)
-        uv.addWidget(label("UNIT 4", "font-size:34px;font-weight:bold;", False, Qt.AlignCenter))
-        uv.addWidget(label("Linear Differential Equations", f"color:{MUTED};font-size:15px;", False, Qt.AlignCenter))
-        uv.addSpacing(12)
-        uv.addWidget(label("Tap to open topics", "color:#6EA8FF;font-size:13px;font-weight:bold;", False, Qt.AlignCenter))
-        uv.addStretch(1)
-        v.addWidget(unit)
+        grid = QGridLayout()
+        grid.setSpacing(14)
+
+        unit_descriptions = {
+            1: "Content not supplied",
+            2: "Content not supplied",
+            3: "Differential Equations",
+            4: "Linear Differential Equations",
+        }
+
+        for index, unit_number in enumerate((1, 2, 3, 4)):
+            unit = Click(lambda number=unit_number: self.open_unit(number))
+            unit.setStyleSheet(
+                f"QFrame{{background:{PANEL};border:1px solid {PANEL_LINE};"
+                "border-radius:22px;}"
+                f"QFrame:hover{{border:2px solid #6EA8FF;}}"
+            )
+            unit.setMinimumHeight(210)
+            uv = QVBoxLayout(unit)
+            uv.setContentsMargins(18, 18, 18, 18)
+            uv.addStretch(1)
+            uv.addWidget(label(
+                f"UNIT {unit_number}",
+                "font-size:30px;font-weight:bold;", False, Qt.AlignCenter
+            ))
+            uv.addWidget(label(
+                unit_descriptions[unit_number],
+                f"color:{MUTED};font-size:13px;",
+                True, Qt.AlignCenter
+            ))
+            uv.addSpacing(10)
+            hint = (
+                "Tap to open topics"
+                if unit_number in UNIT_TOPICS
+                else "Content not included"
+            )
+            uv.addWidget(label(
+                hint, "color:#6EA8FF;font-size:12px;font-weight:bold;",
+                False, Qt.AlignCenter
+            ))
+            uv.addStretch(1)
+            grid.addWidget(unit, index // 2, index % 2)
+
+        v.addLayout(grid)
         v.addStretch(1)
         self.set_page(page)
 
-    def show_topics(self):
+    def open_unit(self, unit_number):
+        if unit_number in UNIT_TOPICS:
+            self.show_topics(unit_number)
+            return
+        self.current_unit = unit_number
+        self.mode = "unavailable"
+        page = QWidget()
+        v = QVBoxLayout(page)
+        v.setContentsMargins(24, 24, 24, 24)
+        back = QPushButton("← Home")
+        back.setStyleSheet(self.nav_button_style())
+        back.clicked.connect(self.show_home)
+        v.addWidget(back, 0, Qt.AlignLeft)
+        v.addStretch(1)
+        v.addWidget(label(
+            f"UNIT {unit_number}",
+            "font-size:30px;font-weight:bold;", False, Qt.AlignCenter
+        ))
+        v.addWidget(label(
+            "Unit 1 and Unit 2 content was not included. "
+            "This combined file contains the supplied Unit 3 and Unit 4 cards.",
+            f"color:{MUTED};font-size:14px;", True, Qt.AlignCenter
+        ))
+        v.addStretch(1)
+        self.set_page(page)
+
+    def show_topics(self, unit_number=4):
+        global TOPICS
+        self.current_unit = unit_number
+        TOPICS = UNIT_TOPICS[unit_number]
         self.mode = "topics"
         page = QWidget()
         v = QVBoxLayout(page)
@@ -608,13 +713,13 @@ class Window(QWidget):
         v.setSpacing(12)
 
         header = QHBoxLayout()
-        back = QPushButton("← Unit 4")
+        back = QPushButton(f"← Unit {self.current_unit}")
         back.clicked.connect(self.show_home)
         back.setStyleSheet(self.nav_button_style())
         header.addWidget(back)
         header.addStretch(1)
         v.addLayout(header)
-        v.addWidget(label("Unit 4 Topics", "font-size:24px;font-weight:bold;", False))
+        v.addWidget(label(f"Unit {self.current_unit} Topics", "font-size:24px;font-weight:bold;", False))
         v.addWidget(label("Choose a topic to open its flashcards.", f"color:{MUTED};font-size:13px;", False))
 
         # Progress dashboard: each tile opens the matching collection.
@@ -752,7 +857,7 @@ class Window(QWidget):
             f"QPushButton{{border:none;font-size:18px;color:{TXT};"
             "background:transparent;}"
         )
-        close.clicked.connect(self.show_topics)
+        close.clicked.connect(lambda: self.show_topics(self.current_unit))
         close.setStyleSheet(self.nav_button_style())
         top.addWidget(close)
         v.addLayout(top)
