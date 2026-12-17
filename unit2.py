@@ -1,366 +1,137 @@
-# unit2.py: only the Unit 2 study content. main.py reads it and draws the screens.
-#
-# How it is arranged:
-#   TITLE  = name of the unit
-#   TOPICS = list of topics; each topic has a name, a colour and a list of cards
-#   card   = title, sections (numbered boxes) and "remember" points
-#   section = heading, colour, points (bullet lines) and formula ("" means none)
-# Colours you can use: blue, green, orange, purple, red, yellow
-# [ ] holds a list, { } holds label: value pairs, and commas separate items.
+# Unit 2 flashcard data: Differential Calculus
+# Same structure as lauc_flashcards.py: equations are LaTeX strings,
+# rendered by Matplotlib MathText. Import TITLE and TOPICS from here.
 
-TITLE = "Unit 2: Matrices-II (Eigen Values and Eigen Vectors)"
+TITLE = "Unit II: Differential Calculus"
+
+BLUE = ("#3B82F6", "#EEF5FF")
+GREEN = ("#22A55B", "#EEFAF2")
+ORANGE = ("#F08C1A", "#FFF4E3")
+PURPLE = ("#8B5CF6", "#F4EFFF")
+RED = ("#E5484D", "#FFF0F0")
+YELLOW = ("#EAB308", "#FFFBE6")
+
+def section(heading, palette, lines=(), formula=None):
+    return (heading, palette, list(lines), formula)
+
+def card(title, sections, remember, stable_id):
+    return {"title": title, "sections": sections, "remember": remember,
+            "_stable_id": stable_id}
 
 TOPICS = [
-    # ---------- Topic: Core Definitions ----------
     {
-        "name": "Core Definitions",
-        "colour": "blue",
+        "name": "Exponential Indeterminate Forms", "accent": "#3B82F6",
         "cards": [
-            {
-                "title": "Eigen Relation",
-                "sections": [
-                    {
-                        "heading": "Equation",
-                        "colour": "blue",
-                        "points": ["For Y = AX, if Y = λX (same direction as X, scaled by λ), then AX = λX."],
-                        "formula": r"(A-\lambda I)X=0",
-                    },
-                    {
-                        "heading": "Meaning",
-                        "colour": "green",
-                        "points": ["A only stretches or shrinks X, and does not change its direction."],
-                        "formula": "",
-                    },
-                ],
-                "remember": ["Eigen relation: AX = λX."],
-            },
-            {
-                "title": "Trivial vs Non-Trivial Solution",
-                "sections": [
-                    {
-                        "heading": "Condition",
-                        "colour": "blue",
-                        "points": ["(A − λI)X = 0 has a non-zero solution X ≠ 0 if and only if the coefficient matrix is singular."],
-                        "formula": r"|A-\lambda I|=0",
-                    },
-                ],
-                "remember": ["Non-trivial solution needs |A − λI| = 0."],
-            },
-            {
-                "title": "Characteristic Matrix and Polynomial",
-                "sections": [
-                    {
-                        "heading": "Characteristic matrix",
-                        "colour": "blue",
-                        "points": ["The matrix (A − λI)."],
-                        "formula": "",
-                    },
-                    {
-                        "heading": "Characteristic polynomial",
-                        "colour": "green",
-                        "points": ["Degree-n polynomial from expanding |A − λI| for an n × n matrix A."],
-                        "formula": r"P(\lambda)=(-1)^n\left[\lambda^n-\alpha_1\lambda^{n-1}+\alpha_2\lambda^{n-2}+\cdots+(-1)^n\alpha_n\right]",
-                    },
-                ],
-                "remember": ["Characteristic polynomial has degree n."],
-            },
-            {
-                "title": "Characteristic Equation and Eigenvalues",
-                "sections": [
-                    {
-                        "heading": "Equation",
-                        "colour": "blue",
-                        "points": ["Setting the characteristic polynomial to zero gives the characteristic equation."],
-                        "formula": r"|A-\lambda I|=0",
-                    },
-                    {
-                        "heading": "Roots",
-                        "colour": "green",
-                        "points": ["Roots λ₁, λ₂, ..., λₙ are the eigenvalues.", "Also called characteristic roots or latent values."],
-                        "formula": r"\lambda^n-\alpha_1\lambda^{n-1}+\alpha_2\lambda^{n-2}+\cdots+\alpha_n=0",
-                    },
-                ],
-                "remember": ["Eigenvalues are the roots of the characteristic equation."],
-            },
-            {
-                "title": "Eigenvectors",
-                "sections": [
-                    {
-                        "heading": "Definition",
-                        "colour": "blue",
-                        "points": ["A non-zero column vector X (n × 1) such that AX = λX for some scalar λ."],
-                        "formula": r"AX=\lambda X",
-                    },
-                    {
-                        "heading": "From the matrix equation",
-                        "colour": "green",
-                        "points": ["Non-trivial solutions of (A − λI)X = 0 give the eigenvectors for each λ."],
-                        "formula": "",
-                    },
-                ],
-                "remember": ["Eigenvector is never the zero vector."],
-            },
-        ],
+            card("Indeterminate Forms", [
+                section("Forms", BLUE, [
+                    "The exponential indeterminate forms are 1^∞, 0^0 and ∞^0."
+                ], r"1^{\infty},\quad 0^{0},\quad \infty^{0}")
+            ], ["These forms are solved by taking logarithms."], "u2-0-0"),
+            card("Solving 1^∞ Limits", [
+                section("Method", BLUE, [
+                    "Take logarithms and evaluate the limit L."
+                ], r"L=\lim_{x\to a}\,[f(x)\ln g(x)]"),
+                section("Result", GREEN, [
+                    "The required limit is e raised to L."
+                ], r"\lim y=e^{L}")
+            ], ["For 1^∞, the answer is e^L."], "u2-0-1"),
+            card("Solving 0^0 and ∞^0 Limits", [
+                section("Method", BLUE, [
+                    "Let y = f(x)^{g(x)} and take logarithms.",
+                    "Evaluate the limit of ln y, then exponentiate."
+                ], r"\ln y=g(x)\ln f(x)")
+            ], ["For 0^0 and ∞^0, use ln y = g(x) ln f(x)."], "u2-0-2")
+        ]
     },
-    # ---------- Topic: Properties of Eigenvalues ----------
     {
-        "name": "Properties of Eigenvalues",
-        "colour": "purple",
+        "name": "Taylor's and Maclaurin's Series", "accent": "#8B5CF6",
         "cards": [
-            {
-                "title": "Triangular and Diagonal Matrices",
-                "sections": [
-                    {
-                        "heading": "Rule",
-                        "colour": "blue",
-                        "points": ["For upper triangular, lower triangular, or diagonal matrices, the eigenvalues are the main diagonal elements."],
-                        "formula": "",
-                    },
-                ],
-                "remember": ["Triangular matrix: read eigenvalues off the diagonal."],
-            },
-            {
-                "title": "Trace and Sum of Eigenvalues",
-                "sections": [
-                    {
-                        "heading": "Relation",
-                        "colour": "green",
-                        "points": ["Trace of A equals the sum of its eigenvalues."],
-                        "formula": r"\mathrm{Trace}(A)=a_{11}+a_{22}+\cdots+a_{nn}=\lambda_1+\lambda_2+\cdots+\lambda_n",
-                    },
-                ],
-                "remember": ["Sum of eigenvalues = trace."],
-            },
-            {
-                "title": "Determinant and Product of Eigenvalues",
-                "sections": [
-                    {
-                        "heading": "Relation",
-                        "colour": "green",
-                        "points": ["Determinant of A equals the product of its eigenvalues."],
-                        "formula": r"|A|=\lambda_1\times\lambda_2\times\cdots\times\lambda_n",
-                    },
-                ],
-                "remember": ["Product of eigenvalues = determinant."],
-            },
-            {
-                "title": "Eigenvalues of A⁻¹, kA, Aᵐ",
-                "sections": [
-                    {
-                        "heading": "Inverse and scalar multiple",
-                        "colour": "blue",
-                        "points": ["A⁻¹ has eigenvalues 1/λ₁, ..., 1/λₙ.", "kA (k ≠ 0) has eigenvalues kλ₁, ..., kλₙ."],
-                        "formula": "",
-                    },
-                    {
-                        "heading": "Power",
-                        "colour": "orange",
-                        "points": ["Aᵐ has eigenvalues λ₁ᵐ, ..., λₙᵐ."],
-                        "formula": "",
-                    },
-                ],
-                "remember": ["Same eigenvector, new eigenvalue."],
-            },
-            {
-                "title": "Eigenvalues of adj(A) and A − kI",
-                "sections": [
-                    {
-                        "heading": "Adjoint",
-                        "colour": "blue",
-                        "points": ["adj(A) has eigenvalues |A|/λ₁, ..., |A|/λₙ."],
-                        "formula": "",
-                    },
-                    {
-                        "heading": "Shift",
-                        "colour": "green",
-                        "points": ["A − kI has eigenvalues λ₁ − k, ..., λₙ − k."],
-                        "formula": "",
-                    },
-                ],
-                "remember": ["Shift by k: subtract k from each eigenvalue."],
-            },
-            {
-                "title": "Spectrum and Spectral Matrix",
-                "sections": [
-                    {
-                        "heading": "Spectrum",
-                        "colour": "blue",
-                        "points": ["The set of all eigenvalues of A."],
-                        "formula": "",
-                    },
-                    {
-                        "heading": "Spectral matrix",
-                        "colour": "green",
-                        "points": ["A diagonal matrix D whose diagonal entries are the eigenvalues of A."],
-                        "formula": "",
-                    },
-                ],
-                "remember": ["Spectrum = set of eigenvalues."],
-            },
-            {
-                "title": "Transpose and Singularity",
-                "sections": [
-                    {
-                        "heading": "Transpose",
-                        "colour": "blue",
-                        "points": ["A and Aᵀ have the same eigenvalues."],
-                        "formula": "",
-                    },
-                    {
-                        "heading": "Singularity",
-                        "colour": "red",
-                        "points": ["A is non-singular if and only if all eigenvalues are non-zero.", "A is singular if and only if at least one eigenvalue is 0."],
-                        "formula": r"|A|\neq 0\ \Leftrightarrow\ \mathrm{all}\ \lambda_j\neq 0",
-                    },
-                ],
-                "remember": ["Singular matrix has eigenvalue 0."],
-            },
-        ],
+            card("Taylor's Series", [
+                section("Idea", BLUE, [
+                    "Expansion of f(x) about an arbitrary point x = a, using derivatives evaluated at a."
+                ], r"f(x)=f(a)+(x-a)f'(a)+\frac{(x-a)^2}{2!}f''(a)+\cdots")
+            ], ["Taylor's series is expanded about x = a."], "u2-1-0"),
+            card("Maclaurin's Series", [
+                section("Idea", BLUE, [
+                    "Taylor's series expanded about the origin, a = 0."
+                ], r"f(x)=f(0)+xf'(0)+\frac{x^2}{2!}f''(0)+\cdots")
+            ], ["Maclaurin's series is expanded about x = 0."], "u2-1-1"),
+            card("General Taylor and Maclaurin Form", [
+                section("Taylor", BLUE, [
+                    "Sum over all n using the nth derivative at a."
+                ], r"f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^n"),
+                section("Maclaurin", GREEN, [
+                    "Same sum with a = 0."
+                ], r"f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}x^n")
+            ], ["Maclaurin is the special case a = 0."], "u2-1-2")
+        ]
     },
-    # ---------- Topic: Properties of Eigenvectors ----------
     {
-        "name": "Properties of Eigenvectors",
-        "colour": "green",
+        "name": "Important Maclaurin Expansions", "accent": "#22A55B",
         "cards": [
-            {
-                "title": "Non-Uniqueness and Zero Rule",
-                "sections": [
-                    {
-                        "heading": "Rules",
-                        "colour": "blue",
-                        "points": ["An eigenvector cannot be zero.", "It is not unique: if X is an eigenvector, kX is too (k ≠ 0).", "Distinct eigenvalues cannot share the same eigenvector."],
-                        "formula": "",
-                    },
-                ],
-                "remember": ["Eigenvectors are scalable, but never zero."],
-            },
-            {
-                "title": "Linear Independence",
-                "sections": [
-                    {
-                        "heading": "Distinct eigenvalues",
-                        "colour": "green",
-                        "points": ["Eigenvectors for distinct eigenvalues are linearly independent.", "An n × n matrix has at most n linearly independent eigenvectors."],
-                        "formula": "",
-                    },
-                    {
-                        "heading": "Repeated eigenvalues",
-                        "colour": "orange",
-                        "points": ["They may or may not give linearly independent eigenvectors."],
-                        "formula": "",
-                    },
-                ],
-                "remember": ["Distinct eigenvalues = independent eigenvectors."],
-            },
-            {
-                "title": "Orthogonal Eigenvectors",
-                "sections": [
-                    {
-                        "heading": "Condition",
-                        "colour": "blue",
-                        "points": ["Two eigenvectors X₁ and X₂ are orthogonal when their dot product is zero."],
-                        "formula": r"X_1^{T}X_2=0",
-                    },
-                ],
-                "remember": ["Orthogonal means X₁ᵀX₂ = 0."],
-            },
-            {
-                "title": "Cramer's Rule for Homogeneous Equations",
-                "sections": [
-                    {
-                        "heading": "System",
-                        "colour": "blue",
-                        "points": ["a₁x + b₁y + c₁z = 0 and a₂x + b₂y + c₂z = 0."],
-                        "formula": "",
-                    },
-                    {
-                        "heading": "Ratio",
-                        "colour": "green",
-                        "points": ["Ratio x : y : z from the 2 × 2 minors (note the minus sign on y)."],
-                        "formula": r"\frac{x}{b_1c_2-b_2c_1}=\frac{-y}{a_1c_2-a_2c_1}=\frac{z}{a_1b_2-a_2b_1}",
-                    },
-                ],
-                "remember": ["The middle term carries a minus sign."],
-            },
-            {
-                "title": "2 × 2 Characteristic Equation",
-                "sections": [
-                    {
-                        "heading": "Shortcut",
-                        "colour": "blue",
-                        "points": ["S₁ is the trace a₁₁ + a₂₂.", "|A| = a₁₁a₂₂ − a₁₂a₂₁."],
-                        "formula": r"\lambda^2-S_1\lambda+|A|=0",
-                    },
-                ],
-                "remember": ["2 × 2: λ² − (trace)λ + det = 0."],
-            },
-            {
-                "title": "3 × 3 Characteristic Equation",
-                "sections": [
-                    {
-                        "heading": "Shortcut",
-                        "colour": "blue",
-                        "points": ["S₁ = a₁₁ + a₂₂ + a₃₃ (trace).", "S₂ = M₁₁ + M₂₂ + M₃₃ (sum of principal diagonal 2nd-order minors).", "|A| is the determinant."],
-                        "formula": r"\lambda^3-S_1\lambda^2+S_2\lambda-|A|=0",
-                    },
-                ],
-                "remember": ["3 × 3: S₁ = trace, S₂ = sum of diagonal minors."],
-            },
-        ],
+            card("Expansion of e^x", [
+                section("Series", BLUE, [], r"e^{x}=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots")
+            ], ["e^x expansion has all positive terms."], "u2-2-0"),
+            card("Expansion of sin x", [
+                section("Series", BLUE, [], r"\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots")
+            ], ["sin x has only odd powers, with alternating signs."], "u2-2-1"),
+            card("Expansion of cos x", [
+                section("Series", BLUE, [], r"\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots")
+            ], ["cos x has only even powers, with alternating signs."], "u2-2-2"),
+            card("Expansion of ln(1+x)", [
+                section("Series", BLUE, [], r"\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots")
+            ], ["ln(1+x) has no factorials; denominators are 1, 2, 3, ..."], "u2-2-3")
+        ]
     },
-    # ---------- Topic: Symmetric Matrices and Method ----------
     {
-        "name": "Symmetric Matrices and Method",
-        "colour": "orange",
+        "name": "Successive Differentiation", "accent": "#F08C1A",
         "cards": [
-            {
-                "title": "Non-Symmetric vs Symmetric",
-                "sections": [
-                    {
-                        "heading": "Non-symmetric",
-                        "colour": "red",
-                        "points": ["Eigenvalues can be real or complex.", "Repeated eigenvalues may give n or fewer independent eigenvectors (count is n − r, where r is the rank of the coefficient matrix)."],
-                        "formula": "",
-                    },
-                    {
-                        "heading": "Symmetric",
-                        "colour": "green",
-                        "points": ["Eigenvalues are always real.", "Eigenvectors are orthogonal, even for repeated eigenvalues."],
-                        "formula": "",
-                    },
-                ],
-                "remember": ["Symmetric matrix: real eigenvalues, orthogonal eigenvectors."],
-            },
-            {
-                "title": "Steps to Find Eigenvalues and Eigenvectors (3 × 3)",
-                "sections": [
-                    {
-                        "heading": "Eigenvalues",
-                        "colour": "blue",
-                        "points": ["Solve the cubic characteristic equation for λ₁, λ₂, λ₃."],
-                        "formula": r"\lambda^3-S_1\lambda^2+S_2\lambda-|A|=0",
-                    },
-                    {
-                        "heading": "Eigenvectors",
-                        "colour": "green",
-                        "points": ["Set up (A − λI)X = 0.", "For distinct λᵢ, use Cramer's rule on two independent equations to get Xᵢ."],
-                        "formula": "",
-                    },
-                ],
-                "remember": ["Find λ first, then X for each λ."],
-            },
-            {
-                "title": "Repeated Eigenvalues (Symmetric 3 × 3)",
-                "sections": [
-                    {
-                        "heading": "Method",
-                        "colour": "purple",
-                        "points": ["Pick one linearly independent vector as X₁.", "Find X₂.", "Solve X₁ᵀX₃ = 0 and X₂ᵀX₃ = 0 for X₃ = [l m n]ᵀ."],
-                        "formula": "",
-                    },
-                ],
-                "remember": ["Repeated eigenvalue: build orthogonal vectors step by step."],
-            },
-        ],
+            card("Successive Differentiation", [
+                section("Definition", BLUE, [
+                    "Repeated differentiation of a function."
+                ], None)
+            ], ["Successive differentiation means differentiating again and again."], "u2-3-0"),
+            card("Second Derivative", [
+                section("Definition", BLUE, [
+                    "The derivative of the first derivative."
+                ], r"\frac{d^2y}{dx^2}")
+            ], ["The second derivative is d²y/dx²."], "u2-3-1"),
+            card("nth Derivative", [
+                section("Definition", BLUE, [
+                    "The result of differentiating a function n times."
+                ], r"\frac{d^n y}{dx^n}")
+            ], ["The nth derivative is d^n y / dx^n."], "u2-3-2")
+        ]
     },
+    {
+        "name": "Leibnitz's Theorem", "accent": "#E5484D",
+        "cards": [
+            card("Statement of Leibnitz's Theorem", [
+                section("Theorem", BLUE, [
+                    "The nth derivative of a product uv is a binomial sum of derivatives of u and v."
+                ], r"D^n(uv)=\sum_{r=0}^{n}\binom{n}{r}D^{r}u\,D^{n-r}v")
+            ], ["Leibnitz's theorem gives the nth derivative of a product."], "u2-4-0"),
+            card("General Leibnitz Formula", [
+                section("Expanded form", BLUE, [
+                    "Write out the first few terms of the sum."
+                ], r"(uv)_n=uv_n+nu'v_{n-1}+\frac{n(n-1)}{2!}u''v_{n-2}+\cdots+u_nv")
+            ], ["Powers of the derivative drop as you move along the terms."], "u2-4-1"),
+            card("Binomial Coefficient C(n,r)", [
+                section("Definition", BLUE, [
+                    "The binomial coefficient used in Leibnitz's theorem."
+                ], r"\binom{n}{r}=\frac{n!}{r!\,(n-r)!}")
+            ], ["C(n,r) = n! / [r!(n−r)!]."], "u2-4-2")
+        ]
+    },
+    {
+        "name": "Important Formulas", "accent": "#EAB308",
+        "cards": [
+            card("Key Formulas", [
+                section("Taylor", BLUE, [], r"f(x)=\sum\frac{f^{(n)}(a)}{n!}(x-a)^n"),
+                section("Maclaurin", GREEN, [], r"f(x)=\sum\frac{f^{(n)}(0)}{n!}x^n"),
+                section("Leibnitz", ORANGE, [], r"(uv)_n=\sum\binom{n}{r}u_r\,v_{n-r}"),
+                section("Binomial", PURPLE, [], r"\binom{n}{r}=\frac{n!}{r!(n-r)!}")
+            ], ["Exam priority: exponential indeterminate forms, Taylor/Maclaurin expansions, and Leibnitz's theorem."], "u2-5-0")
+        ]
+    }
 ]
