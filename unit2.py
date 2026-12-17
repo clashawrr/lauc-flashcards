@@ -1,137 +1,286 @@
-# Unit 2 flashcard data: Differential Calculus
-# Same structure as lauc_flashcards.py: equations are LaTeX strings,
-# rendered by Matplotlib MathText. Import TITLE and TOPICS from here.
+# unit2.py: only the Unit 2 study content. main.py reads it and draws the screens.
+#
+# How it is arranged (same layout as unit3.py and unit4.py):
+#   TITLE  = name of the unit
+#   TOPICS = list of topics; each topic has a name, a colour and a list of cards
+#   card   = title, sections (numbered boxes) and "remember" points
+#   section = heading, colour, points (bullet lines) and formula ("" means none)
+# Colours you can use: blue, green, orange, purple, red, yellow
+#
+# Formulas are written in LaTeX (raw strings) and drawn by main.py with Matplotlib MathText.
+# In plain text lines, x^{2}, a_{12} and 1^{∞} are shown as superscripts and subscripts.
 
 TITLE = "Unit II: Differential Calculus"
 
-BLUE = ("#3B82F6", "#EEF5FF")
-GREEN = ("#22A55B", "#EEFAF2")
-ORANGE = ("#F08C1A", "#FFF4E3")
-PURPLE = ("#8B5CF6", "#F4EFFF")
-RED = ("#E5484D", "#FFF0F0")
-YELLOW = ("#EAB308", "#FFFBE6")
-
-def section(heading, palette, lines=(), formula=None):
-    return (heading, palette, list(lines), formula)
-
-def card(title, sections, remember, stable_id):
-    return {"title": title, "sections": sections, "remember": remember,
-            "_stable_id": stable_id}
-
 TOPICS = [
     {
-        "name": "Exponential Indeterminate Forms", "accent": "#3B82F6",
+        "name": "Exponential Indeterminate Forms",
+        "colour": "blue",
         "cards": [
-            card("Indeterminate Forms", [
-                section("Forms", BLUE, [
-                    "The exponential indeterminate forms are 1^∞, 0^0 and ∞^0."
-                ], r"1^{\infty},\quad 0^{0},\quad \infty^{0}")
-            ], ["These forms are solved by taking logarithms."], "u2-0-0"),
-            card("Solving 1^∞ Limits", [
-                section("Method", BLUE, [
-                    "Take logarithms and evaluate the limit L."
-                ], r"L=\lim_{x\to a}\,[f(x)\ln g(x)]"),
-                section("Result", GREEN, [
-                    "The required limit is e raised to L."
-                ], r"\lim y=e^{L}")
-            ], ["For 1^∞, the answer is e^L."], "u2-0-1"),
-            card("Solving 0^0 and ∞^0 Limits", [
-                section("Method", BLUE, [
-                    "Let y = f(x)^{g(x)} and take logarithms.",
-                    "Evaluate the limit of ln y, then exponentiate."
-                ], r"\ln y=g(x)\ln f(x)")
-            ], ["For 0^0 and ∞^0, use ln y = g(x) ln f(x)."], "u2-0-2")
-        ]
+            {
+                "title": "Indeterminate Forms",
+                "sections": [
+                    {
+                        "heading": "Forms",
+                        "colour": "blue",
+                        "points": ["The exponential indeterminate forms are 1^{∞}, 0^{0} and ∞^{0}.", "These forms are solved by taking logarithms."],
+                        "formula": r"1^{\infty},\quad 0^{0},\quad \infty^{0}",
+                    },
+                ],
+                "remember": ["Take logarithms, evaluate the limit, then exponentiate."],
+            },
+            {
+                "title": "Solving 1^{∞} Limits",
+                "sections": [
+                    {
+                        "heading": "Method",
+                        "colour": "blue",
+                        "points": ["Take logarithms and evaluate the limit L."],
+                        "formula": r"L=\lim_{x\to a}\,[f(x)\,\ln g(x)]",
+                    },
+                    {
+                        "heading": "Result",
+                        "colour": "green",
+                        "points": ["The required limit is e raised to L."],
+                        "formula": r"\lim y=e^{L}",
+                    },
+                ],
+                "remember": ["For 1^{∞}, the answer is e^{L}."],
+            },
+            {
+                "title": "Solving 0^{0} and ∞^{0} Limits",
+                "sections": [
+                    {
+                        "heading": "Method",
+                        "colour": "blue",
+                        "points": ["Let y = f(x)^{g(x)} and take logarithms.", "Evaluate the limit of ln y, then exponentiate."],
+                        "formula": r"\ln y=g(x)\,\ln f(x)",
+                    },
+                ],
+                "remember": ["For 0^{0} and ∞^{0}, use ln y = g(x) ln f(x)."],
+            },
+        ],
     },
     {
-        "name": "Taylor's and Maclaurin's Series", "accent": "#8B5CF6",
+        "name": "Taylor's and Maclaurin's Series",
+        "colour": "purple",
         "cards": [
-            card("Taylor's Series", [
-                section("Idea", BLUE, [
-                    "Expansion of f(x) about an arbitrary point x = a, using derivatives evaluated at a."
-                ], r"f(x)=f(a)+(x-a)f'(a)+\frac{(x-a)^2}{2!}f''(a)+\cdots")
-            ], ["Taylor's series is expanded about x = a."], "u2-1-0"),
-            card("Maclaurin's Series", [
-                section("Idea", BLUE, [
-                    "Taylor's series expanded about the origin, a = 0."
-                ], r"f(x)=f(0)+xf'(0)+\frac{x^2}{2!}f''(0)+\cdots")
-            ], ["Maclaurin's series is expanded about x = 0."], "u2-1-1"),
-            card("General Taylor and Maclaurin Form", [
-                section("Taylor", BLUE, [
-                    "Sum over all n using the nth derivative at a."
-                ], r"f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^n"),
-                section("Maclaurin", GREEN, [
-                    "Same sum with a = 0."
-                ], r"f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}x^n")
-            ], ["Maclaurin is the special case a = 0."], "u2-1-2")
-        ]
+            {
+                "title": "Taylor's Series",
+                "sections": [
+                    {
+                        "heading": "Idea",
+                        "colour": "blue",
+                        "points": ["Expansion of f(x) about an arbitrary point x = a, using derivatives evaluated at a."],
+                        "formula": r"f(x)=f(a)+(x-a)f'(a)+\frac{(x-a)^{2}}{2!}f''(a)+\cdots",
+                    },
+                ],
+                "remember": ["Taylor's series is expanded about x = a."],
+            },
+            {
+                "title": "Maclaurin's Series",
+                "sections": [
+                    {
+                        "heading": "Idea",
+                        "colour": "blue",
+                        "points": ["Taylor's series expanded about the origin, a = 0."],
+                        "formula": r"f(x)=f(0)+xf'(0)+\frac{x^{2}}{2!}f''(0)+\cdots",
+                    },
+                ],
+                "remember": ["Maclaurin's series is expanded about x = 0."],
+            },
+            {
+                "title": "General Taylor and Maclaurin Form",
+                "sections": [
+                    {
+                        "heading": "Taylor",
+                        "colour": "blue",
+                        "points": ["Sum over all n using the nth derivative at a."],
+                        "formula": r"f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^{n}",
+                    },
+                    {
+                        "heading": "Maclaurin",
+                        "colour": "green",
+                        "points": ["Same sum with a = 0."],
+                        "formula": r"f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}\,x^{n}",
+                    },
+                ],
+                "remember": ["Maclaurin is the special case a = 0."],
+            },
+        ],
     },
     {
-        "name": "Important Maclaurin Expansions", "accent": "#22A55B",
+        "name": "Important Maclaurin Expansions",
+        "colour": "green",
         "cards": [
-            card("Expansion of e^x", [
-                section("Series", BLUE, [], r"e^{x}=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots")
-            ], ["e^x expansion has all positive terms."], "u2-2-0"),
-            card("Expansion of sin x", [
-                section("Series", BLUE, [], r"\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots")
-            ], ["sin x has only odd powers, with alternating signs."], "u2-2-1"),
-            card("Expansion of cos x", [
-                section("Series", BLUE, [], r"\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots")
-            ], ["cos x has only even powers, with alternating signs."], "u2-2-2"),
-            card("Expansion of ln(1+x)", [
-                section("Series", BLUE, [], r"\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots")
-            ], ["ln(1+x) has no factorials; denominators are 1, 2, 3, ..."], "u2-2-3")
-        ]
+            {
+                "title": "Expansion of e^{x}",
+                "sections": [
+                    {
+                        "heading": "Series",
+                        "colour": "blue",
+                        "points": [],
+                        "formula": r"e^{x}=1+x+\frac{x^{2}}{2!}+\frac{x^{3}}{3!}+\cdots",
+                    },
+                ],
+                "remember": ["The e^{x} expansion has all positive terms."],
+            },
+            {
+                "title": "Expansion of sin x",
+                "sections": [
+                    {
+                        "heading": "Series",
+                        "colour": "blue",
+                        "points": [],
+                        "formula": r"\sin x=x-\frac{x^{3}}{3!}+\frac{x^{5}}{5!}-\cdots",
+                    },
+                ],
+                "remember": ["sin x has only odd powers, with alternating signs."],
+            },
+            {
+                "title": "Expansion of cos x",
+                "sections": [
+                    {
+                        "heading": "Series",
+                        "colour": "blue",
+                        "points": [],
+                        "formula": r"\cos x=1-\frac{x^{2}}{2!}+\frac{x^{4}}{4!}-\cdots",
+                    },
+                ],
+                "remember": ["cos x has only even powers, with alternating signs."],
+            },
+            {
+                "title": "Expansion of ln(1+x)",
+                "sections": [
+                    {
+                        "heading": "Series",
+                        "colour": "blue",
+                        "points": [],
+                        "formula": r"\ln(1+x)=x-\frac{x^{2}}{2}+\frac{x^{3}}{3}-\frac{x^{4}}{4}+\cdots",
+                    },
+                ],
+                "remember": ["ln(1+x) has no factorials; denominators are 1, 2, 3, ..."],
+            },
+        ],
     },
     {
-        "name": "Successive Differentiation", "accent": "#F08C1A",
+        "name": "Successive Differentiation",
+        "colour": "orange",
         "cards": [
-            card("Successive Differentiation", [
-                section("Definition", BLUE, [
-                    "Repeated differentiation of a function."
-                ], None)
-            ], ["Successive differentiation means differentiating again and again."], "u2-3-0"),
-            card("Second Derivative", [
-                section("Definition", BLUE, [
-                    "The derivative of the first derivative."
-                ], r"\frac{d^2y}{dx^2}")
-            ], ["The second derivative is d²y/dx²."], "u2-3-1"),
-            card("nth Derivative", [
-                section("Definition", BLUE, [
-                    "The result of differentiating a function n times."
-                ], r"\frac{d^n y}{dx^n}")
-            ], ["The nth derivative is d^n y / dx^n."], "u2-3-2")
-        ]
+            {
+                "title": "Successive Differentiation",
+                "sections": [
+                    {
+                        "heading": "Definition",
+                        "colour": "blue",
+                        "points": ["Repeated differentiation of a function."],
+                        "formula": "",
+                    },
+                ],
+                "remember": ["Successive differentiation means differentiating again and again."],
+            },
+            {
+                "title": "Second Derivative",
+                "sections": [
+                    {
+                        "heading": "Definition",
+                        "colour": "blue",
+                        "points": ["The derivative of the first derivative."],
+                        "formula": r"\frac{d^{2}y}{dx^{2}}",
+                    },
+                ],
+                "remember": ["The second derivative is d^{2}y/dx^{2}."],
+            },
+            {
+                "title": "nth Derivative",
+                "sections": [
+                    {
+                        "heading": "Definition",
+                        "colour": "blue",
+                        "points": ["The result of differentiating a function n times."],
+                        "formula": r"\frac{d^{n}y}{dx^{n}}",
+                    },
+                ],
+                "remember": ["The nth derivative is d^{n}y/dx^{n}."],
+            },
+        ],
     },
     {
-        "name": "Leibnitz's Theorem", "accent": "#E5484D",
+        "name": "Leibnitz's Theorem",
+        "colour": "red",
         "cards": [
-            card("Statement of Leibnitz's Theorem", [
-                section("Theorem", BLUE, [
-                    "The nth derivative of a product uv is a binomial sum of derivatives of u and v."
-                ], r"D^n(uv)=\sum_{r=0}^{n}\binom{n}{r}D^{r}u\,D^{n-r}v")
-            ], ["Leibnitz's theorem gives the nth derivative of a product."], "u2-4-0"),
-            card("General Leibnitz Formula", [
-                section("Expanded form", BLUE, [
-                    "Write out the first few terms of the sum."
-                ], r"(uv)_n=uv_n+nu'v_{n-1}+\frac{n(n-1)}{2!}u''v_{n-2}+\cdots+u_nv")
-            ], ["Powers of the derivative drop as you move along the terms."], "u2-4-1"),
-            card("Binomial Coefficient C(n,r)", [
-                section("Definition", BLUE, [
-                    "The binomial coefficient used in Leibnitz's theorem."
-                ], r"\binom{n}{r}=\frac{n!}{r!\,(n-r)!}")
-            ], ["C(n,r) = n! / [r!(n−r)!]."], "u2-4-2")
-        ]
+            {
+                "title": "Statement of Leibnitz's Theorem",
+                "sections": [
+                    {
+                        "heading": "Theorem",
+                        "colour": "blue",
+                        "points": ["The nth derivative of a product uv is a binomial-type sum of derivatives of u and v."],
+                        "formula": r"D^{n}(uv)=\sum_{r=0}^{n}C(n,r)\,D^{r}u\cdot D^{n-r}v",
+                    },
+                ],
+                "remember": ["Leibnitz's theorem gives the nth derivative of a product."],
+            },
+            {
+                "title": "General Leibnitz Formula",
+                "sections": [
+                    {
+                        "heading": "Expanded form",
+                        "colour": "blue",
+                        "points": ["Write out the first few terms of the sum."],
+                        "formula": r"(uv)_{n}=uv_{n}+nu'v_{n-1}+\frac{n(n-1)}{2!}u''v_{n-2}+\cdots+u_{n}v",
+                    },
+                ],
+                "remember": ["The power of each derivative of u falls as the power of each derivative of v rises."],
+            },
+            {
+                "title": "Binomial Coefficient C(n,r)",
+                "sections": [
+                    {
+                        "heading": "Definition",
+                        "colour": "blue",
+                        "points": ["The binomial coefficient used in Leibnitz's theorem."],
+                        "formula": r"C(n,r)=\frac{n!}{r!\,(n-r)!}",
+                    },
+                ],
+                "remember": ["C(n,r) = n! / [r!(n-r)!]."],
+            },
+        ],
     },
     {
-        "name": "Important Formulas", "accent": "#EAB308",
+        "name": "Important Formulas",
+        "colour": "yellow",
         "cards": [
-            card("Key Formulas", [
-                section("Taylor", BLUE, [], r"f(x)=\sum\frac{f^{(n)}(a)}{n!}(x-a)^n"),
-                section("Maclaurin", GREEN, [], r"f(x)=\sum\frac{f^{(n)}(0)}{n!}x^n"),
-                section("Leibnitz", ORANGE, [], r"(uv)_n=\sum\binom{n}{r}u_r\,v_{n-r}"),
-                section("Binomial", PURPLE, [], r"\binom{n}{r}=\frac{n!}{r!(n-r)!}")
-            ], ["Exam priority: exponential indeterminate forms, Taylor/Maclaurin expansions, and Leibnitz's theorem."], "u2-5-0")
-        ]
-    }
+            {
+                "title": "Key Formulas",
+                "sections": [
+                    {
+                        "heading": "Taylor",
+                        "colour": "blue",
+                        "points": [],
+                        "formula": r"f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^{n}",
+                    },
+                    {
+                        "heading": "Maclaurin",
+                        "colour": "green",
+                        "points": [],
+                        "formula": r"f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}\,x^{n}",
+                    },
+                    {
+                        "heading": "Leibnitz",
+                        "colour": "orange",
+                        "points": [],
+                        "formula": r"D^{n}(uv)=\sum_{r=0}^{n}C(n,r)\,D^{r}u\cdot D^{n-r}v",
+                    },
+                    {
+                        "heading": "Binomial coefficient",
+                        "colour": "purple",
+                        "points": [],
+                        "formula": r"C(n,r)=\frac{n!}{r!\,(n-r)!}",
+                    },
+                ],
+                "remember": ["Exam priority: exponential indeterminate forms, Taylor/Maclaurin expansions, and Leibnitz's theorem."],
+            },
+        ],
+    },
 ]
