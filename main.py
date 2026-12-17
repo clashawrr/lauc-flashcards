@@ -2,18 +2,26 @@
 # Unit content stays in unit1.py, unit2.py, unit3.py and unit4.py.
 # Keyboard: Left/Right = previous/next, Esc = home, B = bookmark.
 
+import html
 import importlib
 import importlib.util
 import json
 import os
+import re
 import sys
+from io import BytesIO
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QFont, QFontDatabase, QKeySequence, QShortcut
+from PySide6.QtGui import QFont, QFontDatabase, QKeySequence, QPixmap, QShortcut
 from PySide6.QtWidgets import (
     QApplication, QFrame, QGridLayout, QHBoxLayout, QLabel,
-    QPushButton, QScrollArea, QVBoxLayout, QWidget
+    QPushButton, QScrollArea, QSizePolicy, QVBoxLayout, QWidget
 )
+
+# Matplotlib MathText draws the LaTeX-style formulas (no LaTeX install needed).
+# Setup: pip install PySide6 matplotlib
+from matplotlib.backends.backend_agg import FigureCanvasAgg
+from matplotlib.figure import Figure
 
 # ---------- Original dark theme colours ----------
 BG = "#12161C"
@@ -87,6 +95,95 @@ def label(text, css="", align=None):
     if align is not None:
         item.setAlignment(align)
     return item
+
+
+def rich(text):
+    """Turn plain text such as y_c, m_{12}, e^{ax}, e^(2x) and phi into small rich text.
+
+    Subscripts, superscripts and the Greek letter phi are shown properly.
+    Everything else is escaped, so ordinary text is displayed exactly as written.
+    """
+    text = html.escape(text, quote=False)
+    text = re.sub(r"\bphi\b", "\u03c6", text)
+    text = re.sub(
+        r"\^\{([^{}]*)\}|\^\(([^()]*)\)|\^(\w)",
+        lambda m: "<sup>" + (m.group(1) or m.group(2) or m.group(3)) + "</sup>", text)
+    text = re.sub(
+        r"_\{([^{}]*)\}|_(\w)",
+        lambda m: "<sub>" + (m.group(1) or m.group(2)) + "</sub>", text)
+    return text
+
+
+def rich_label(text, css="", align=None):
+    """Like label(), but shows subscripts and superscripts (see rich())."""
+    item = label("", css, align)
+    item.setTextFormat(Qt.RichText)
+    item.setText(rich(text))
+    return item
+
+
+class MathFormula(QLabel):
+    """A formula drawn by Matplotlib MathText and shown as a sharp image.
+
+    The formula is written in LaTeX, for example r"\\frac{dy}{dx}=\\lambda y".
+    If Matplotlib cannot read a formula, the raw text is shown instead.
+    """
+    SCALE = 2.2          # image pixels per on-screen pixel, for a crisp result
+    _cache = {}
+
+    def __init__(self, source, colour):
+        super().__init__()
+        self.setAlignment(Qt.AlignCenter)
+        self.setStyleSheet("background:transparent;border:none;")
+        self.source_pixmap = self.draw(source, colour)
+        if self.source_pixmap is None:
+            self.setTextFormat(Qt.PlainText)
+            self.setWordWrap(True)
+            self.setText(source)
+            self.setStyleSheet(
+                f"background:transparent;border:none;color:{colour};font-size:14px;font-weight:bold;")
+            return
+        # Ignored width lets the formula shrink to fit a narrow window.
+        self.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
+        self.setMinimumHeight(round(self.source_pixmap.height() / self.SCALE) + 6)
+        self.fit()
+
+    @classmethod
+    def draw(cls, source, colour):
+        key = (source, colour)
+        if key not in cls._cache:
+            cls._cache[key] = cls.render(source, colour)
+        return cls._cache[key]
+
+    @classmethod
+    def render(cls, source, colour):
+        try:
+            figure = Figure(figsize=(1, 1), dpi=100)
+            FigureCanvasAgg(figure)
+            figure.text(0.5, 0.5, "$" + source.strip().strip("$") + "$",
+                        ha="center", va="center", color=colour, fontsize=15)
+            data = BytesIO()
+            figure.savefig(data, format="png", dpi=int(100 * cls.SCALE),
+                           transparent=True, bbox_inches="tight", pad_inches=0.06)
+            pixmap = QPixmap()
+            pixmap.loadFromData(data.getvalue(), "PNG")
+            return None if pixmap.isNull() else pixmap
+        except Exception as error:
+            print("Could not draw formula:", source, "-", error)
+            return None
+
+    def fit(self):
+        """Show the image at its natural size, or smaller if the window is narrow."""
+        natural = self.source_pixmap.width() / self.SCALE
+        width = max(40, min(natural, self.width() - 12))
+        pixmap = self.source_pixmap.scaledToWidth(round(width * self.SCALE), Qt.SmoothTransformation)
+        pixmap.setDevicePixelRatio(self.SCALE)
+        self.setPixmap(pixmap)
+
+    def resizeEvent(self, event):
+        if self.source_pixmap is not None:
+            self.fit()
+        super().resizeEvent(event)
 
 
 def box(fill, border, radius=14, thickness=1):
@@ -325,7 +422,7 @@ class Window(QWidget):
         layout.addWidget(line)
 
         first = topic["cards"][0]
-        layout.addWidget(label(first["title"], f"font-size:13px;font-weight:bold;color:{TXT};"))
+        layout.addWidget(rich_label(first["title"], f"font-size:13px;font-weight:bold;color:{TXT};"))
         for section in self.sections(first)[:2]:
             border, section_fill = COLOURS.get(section.get("colour", "blue"), COLOURS["blue"])
             preview, inside = box(section_fill, border, 8, 1)
@@ -373,7 +470,7 @@ class Window(QWidget):
             progress.addWidget(bar)
         layout.addLayout(progress)
 
-        topic_label = label(f"{card['topic']}  /  {card['title']}", f"font-size:12px;color:{MUTED};")
+        topic_label = rich_label(f"{card['topic']}  /  {card['title']}", f"font-size:12px;color:{MUTED};")
         layout.addWidget(topic_label)
 
         # The card background is set by scroll_area() below.
@@ -382,7 +479,7 @@ class Window(QWidget):
         page.setContentsMargins(22, 20, 22, 20)
         page.setSpacing(12)
 
-        card_title = label(card["title"],
+        card_title = rich_label(card["title"],
                            f"font-family:'{self.heading_font}';color:{INK};font-size:24px;font-weight:bold;",
                            Qt.AlignCenter)
         page.addWidget(card_title)
@@ -398,12 +495,10 @@ class Window(QWidget):
             page.addWidget(section_title)
             coloured, inside = box(fill, border, 11, 1)
             for point in section["points"]:
-                inside.addWidget(label("•  " + point, f"font-size:13px;color:{INK};"))
+                inside.addWidget(rich_label("•  " + point, f"font-size:13px;color:{INK};"))
             if section.get("formula"):
                 formula_box, formula_layout = box("#FFFFFF", border, 9, 1)
-                formula_layout.addWidget(label(section["formula"],
-                                               f"font-size:14px;font-weight:bold;color:{border};",
-                                               Qt.AlignCenter))
+                formula_layout.addWidget(MathFormula(section["formula"], border))
                 inside.addWidget(formula_box)
             page.addWidget(coloured)
 
@@ -427,7 +522,7 @@ class Window(QWidget):
         remember, remember_layout = box("#F4EFFF", "#8955FF", 11, 2)
         for point in card.get("remember", []):
             remember_layout.addWidget(
-                label("✓  " + point, f"font-size:13px;color:{INK};")
+                rich_label("✓  " + point, f"font-size:13px;color:{INK};")
             )
         page.addWidget(remember)
 
