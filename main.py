@@ -268,7 +268,7 @@ class Window(QWidget):
 
         self.units = load_units()
         self.state = load_state()
-        self.unit = 3
+        self.unit = 1
         self.deck = []
         self.index = 0
         self.viewing = False
